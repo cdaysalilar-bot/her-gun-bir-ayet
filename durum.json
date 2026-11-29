@@ -3,7 +3,7 @@
   "2026-11-30-sabah": {
    "tur": "ayet",
    "ref": "94:5-6",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -15,7 +15,7 @@
   "2026-11-30-aksam": {
    "tur": "ayet",
    "ref": "13:28",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -27,7 +27,7 @@
   "2026-12-01-sabah": {
    "tur": "ayet",
    "ref": "2:152",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -39,7 +39,7 @@
   "2026-12-01-aksam": {
    "tur": "ayet",
    "ref": "2:153",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -51,7 +51,7 @@
   "2026-12-02-sabah": {
    "tur": "ayet",
    "ref": "2:186",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -63,7 +63,7 @@
   "2026-12-02-aksam": {
    "tur": "ayet",
    "ref": "39:53",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -75,7 +75,7 @@
   "2026-12-03-sabah": {
    "tur": "ayet",
    "ref": "3:139",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -87,7 +87,7 @@
   "2026-12-03-aksam": {
    "tur": "ayet",
    "ref": "3:173",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -99,7 +99,7 @@
   "2026-12-04-sabah": {
    "tur": "dua",
    "ref": "2:201",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -111,7 +111,7 @@
   "2026-12-04-aksam": {
    "tur": "ayet",
    "ref": "3:190-191",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -123,7 +123,7 @@
   "2026-12-05-sabah": {
    "tur": "ayet",
    "ref": "2:45-46",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -135,7 +135,7 @@
   "2026-12-05-aksam": {
    "tur": "ayet",
    "ref": "2:255",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -147,7 +147,7 @@
   "2026-12-06-sabah": {
    "tur": "ayet",
    "ref": "3:92",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -159,7 +159,7 @@
   "2026-12-06-aksam": {
    "tur": "ayet",
    "ref": "3:133-134",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -171,7 +171,7 @@
   "2026-12-07-sabah": {
    "tur": "ayet",
    "ref": "3:159",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -183,7 +183,7 @@
   "2026-12-07-aksam": {
    "tur": "ayet",
    "ref": "3:185",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -282,7 +282,7 @@
     "tip": "foto"
    }
   },
-  "offset": 611882831,
+  "offset": 611882852,
   "chat_id": 6596762004,
   "kullanici": 6596762004
  }
