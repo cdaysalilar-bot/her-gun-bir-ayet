@@ -896,12 +896,17 @@ def k_hazirla(args=None):
     ay = ayarlar()
     gun_sayisi = int(ay.get("hafta_gun_sayisi", 7))
     yeni = []
-    for i in range(1, gun_sayisi + 1):
+    saatler = ay.get("paylasim_saatleri", {})
+    for i in range(0, gun_sayisi + 1):
         tarih = bugun() + dt.timedelta(days=i)
         for vakit in VAKITLER:
             anahtar = f"{tarih.isoformat()}-{vakit}"
             if anahtar in d["gunler"]:
                 continue
+            if i == 0:  # bugün: yalnızca saatine en az 45 dk olan paylaşımlar
+                s, dk = map(int, saatler.get(vakit, {"sabah": "08:30", "aksam": "20:00"}[vakit]).split(":"))
+                if simdi().replace(tzinfo=None) >= dt.datetime.combine(tarih, dt.time(s, dk)) - dt.timedelta(minutes=45):
+                    continue
             gonderi_hazirla(d, anahtar, gonderi_sec(d, tarih, vakit))
             yeni.append(anahtar)
             yaz_json(DURUM, d)
