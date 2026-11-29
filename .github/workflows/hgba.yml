@@ -1,0 +1,76 @@
+name: Her Gün Bir Ayet
+
+on:
+  schedule:
+    - cron: "25 5 * * *"        # her gün 08:25 (TR) — sabah paylaşımı
+    - cron: "55 16 * * *"       # her gün 19:55 (TR) — akşam paylaşımı
+    - cron: "0 18 * * 0"        # pazar 21:00 (TR) — haftalık hazırlık, Telegram'a onaya gönderir
+    - cron: "*/15 18-21 * * 0"  # pazar 21:00-00:45 (TR) — onay düğmelerini 15 dakikada bir işle
+    - cron: "0 20 * * *"        # her gün 23:00 (TR) — Telegram'dan gönderdiğiniz ayetleri işle
+  workflow_dispatch:
+    inputs:
+      komut:
+        description: "Elle çalıştırılacak komut"
+        required: true
+        default: "telegram"
+        type: choice
+        options: ["telegram", "hazirla", "paylas sabah", "paylas aksam", "test", "kuran_indir"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: her-gun-bir-ayet
+  cancel-in-progress: false
+
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Komutu belirle
+        id: k
+        env:
+          ZAMANLAMA: ${{ github.event.schedule }}
+          ELLE: ${{ inputs.komut }}
+        run: |
+          case "$ZAMANLAMA" in
+            "25 5 * * *")  K="paylas sabah" ;;
+            "55 16 * * *") K="paylas aksam" ;;
+            "0 18 * * 0")  K="hazirla" ;;
+            "")            K="$ELLE" ;;
+            *)             K="telegram" ;;
+          esac
+          case "$K" in
+            telegram|hazirla|"paylas sabah"|"paylas aksam"|test|kuran_indir) ;;
+            *) echo "Geçersiz komut: $K"; exit 1 ;;
+          esac
+          echo "komut=$K" >> "$GITHUB_OUTPUT"
+
+      - name: Gerekli paket
+        run: pip install --quiet --disable-pip-version-check pillow
+
+      - name: Çalıştır
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IMGBB_KEY: ${{ secrets.IMGBB_KEY }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          KOMUT: ${{ steps.k.outputs.komut }}
+        run: python3 hgba.py $KOMUT
+
+      - name: Durumu kaydet
+        if: always()
+        env:
+          KOMUT: ${{ steps.k.outputs.komut }}
+        run: |
+          git config user.name "her-gun-bir-ayet-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -q -m "otomatik: $KOMUT"
+            git pull -q --rebase && git push -q
+          fi
