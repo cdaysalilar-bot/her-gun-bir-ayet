@@ -1,0 +1,17 @@
+{
+  "meal": "tr.vakfi",
+  "hesap_adi": "@her_gun_1_ayet",
+  "baslik": "HER GÜN BİR AYET",
+  "dua_basligi": "KUR'AN'DAN BİR DUA",
+  "paylasim_saatleri": {"sabah": "08:30", "aksam": "20:00"},
+  "facebook_paylas": true,
+  "hafta_gun_sayisi": 7,
+  "ayet_tekrar_gun": 90,
+  "benim_tekrar_gun": 200,
+  "dua_tekrar_gun": 300,
+  "arapca_maks_karakter": 260,
+  "maks_meal_karakter": 1500,
+  "etiketler": "#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
+  "dua_etiketleri": "#dua #kurandandualar #cumamubarekolsun",
+  "telegram_kurulum_kodu": "656439"
+}

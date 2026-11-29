@@ -1,0 +1,122 @@
+# HER GÜN BİR AYET — ayet listesi
+# Biçim: SureNo:Ayet  ya da  SureNo:İlkAyet-SonAyet  (anlamı birbirine bağlı ayetler birlikte paylaşılır)
+# Sırayla kullanılır; bir ayet 90 gün içinde tekrar paylaşılmaz, liste bitince başa döner.
+# Uzun gruplar otomatik olarak kaydırmalı (çok sayfalı) gönderi olur.
+# '#' işaretinden sonrası açıklamadır.
+
+94:5-6        # Güçlükle beraber kolaylık
+13:28         # Kalpler ancak Allah'ı anmakla huzur bulur
+2:152         # Beni anın ki ben de sizi anayım
+2:153         # Sabır ve namazla yardım dileyin
+2:186         # Ben çok yakınım, dua edenin duasına cevap veririm
+39:53         # Allah'ın rahmetinden ümit kesmeyin
+3:139         # Gevşemeyin, üzülmeyin
+3:173         # Allah bize yeter, O ne güzel vekildir
+3:190-191     # Göklerin ve yerin yaratılışında akıl sahipleri için ibretler
+2:45-46       # Sabır ve namaz
+2:255         # Âyetü'l-Kürsî
+3:92          # Sevdiğiniz şeylerden harcamadıkça iyiliğe eremezsiniz
+3:133-134     # Rabbinizin mağfiretine koşun; öfkesini yenenler
+3:159         # Yumuşak davranmak; istişare ve tevekkül
+3:185         # Her nefis ölümü tadacaktır
+14:7          # Şükrederseniz artırırım
+16:97         # Salih amel işleyene güzel bir hayat
+17:23-24      # Anne babaya iyilik
+17:36-37      # Bilmediğin şeyin ardına düşme; yeryüzünde böbürlenerek yürüme
+29:69         # Bizim uğrumuzda cihad edenlere yollarımızı gösteririz
+30:21         # Eşler arasında sevgi ve merhamet
+31:17-19      # Lokman'ın oğluna öğütleri
+33:41-42      # Allah'ı çokça anın
+33:70-71      # Doğru söz söyleyin
+40:60         # Bana dua edin, size icabet edeyim
+41:30         # Rabbimiz Allah'tır deyip dosdoğru olanlar
+41:34-35      # Kötülüğü en güzel şekilde sav
+49:10         # Mü'minler ancak kardeştir
+49:12         # Zannın çoğundan sakının; gıybet etmeyin
+49:13         # Allah katında en değerliniz en takvalı olanınızdır
+50:16         # Biz ona şah damarından daha yakınız
+51:56         # Cinleri ve insanları ancak bana kulluk etsinler diye yarattım
+57:22-23      # Elinizden çıkana üzülmeyin, size verilenle şımarmayın
+59:18-19      # Herkes yarın için ne gönderdiğine baksın
+67:1-2        # Hanginizin daha güzel amel yapacağını sınamak için
+93:1-5        # Rabbin seni terk etmedi
+93:6-11       # Seni yetim bulup barındırmadı mı?
+103:1-3       # Asr suresi
+112:1-4       # İhlâs suresi
+1:1-7         # Fâtiha suresi
+3:26-27       # Mülkün sahibi Allah'tır
+3:31          # Allah'ı seviyorsanız bana uyun
+3:104         # İyiliğe çağıran bir topluluk
+4:28          # İnsan zayıf yaratılmıştır
+6:162-163     # Namazım, ibadetlerim, hayatım ve ölümüm Allah içindir
+7:55-56       # Rabbinize yalvararak ve gizlice dua edin
+7:199         # Affı benimse, iyiliği emret, cahillerden yüz çevir
+8:2-4         # Mü'minlerin vasıfları
+8:46          # Allah'a ve Resulüne itaat edin; sabredin
+9:51          # Allah'ın yazdığından başkası bize erişmez
+9:128-129     # Size kendi içinizden bir peygamber geldi
+10:57-58      # Kalplerdekine şifa olan öğüt
+10:62-64      # Allah'ın dostlarına korku yoktur
+11:114-115    # İyilikler kötülükleri giderir
+12:87         # Allah'ın rahmetinden ümit kesmeyin
+13:11         # Bir toplum kendini değiştirmedikçe
+14:24-25      # Güzel söz, kökü sağlam güzel bir ağaca benzer
+15:97-99      # Rabbini hamd ile tesbih et
+16:90         # Allah adaleti, iyiliği ve akrabaya yardımı emreder
+16:128        # Allah sakınanlarla ve iyilik yapanlarla beraberdir
+17:53         # Kullarıma söyle, sözün en güzelini söylesinler
+17:82         # Kur'an mü'minler için şifa ve rahmettir
+18:46         # Mal ve oğullar dünya hayatının süsüdür
+18:109        # Rabbimin sözleri için deniz mürekkep olsa
+20:130        # Rabbini hamd ile tesbih et
+21:35         # Her nefis ölümü tadacaktır; sizi hayır ve şerle deneriz
+25:63         # Rahman'ın kulları yeryüzünde tevazu ile yürürler
+26:88-89      # Mal ve evlatların fayda vermediği gün
+27:62         # Darda kalana kim cevap verir?
+28:77         # Dünyadan da nasibini unutma
+29:2-3        # İnsanlar "inandık" demekle bırakılacaklarını mı sandılar?
+29:45         # Namaz hayasızlıktan ve kötülükten alıkoyar
+33:21         # Resulullah'ta sizin için güzel bir örnek vardır
+35:15         # Ey insanlar! Siz Allah'a muhtaçsınız
+36:82-83      # Bir şeyi dilediğinde ona "ol" der
+37:180-182    # Rabbin, onların yakıştırdıkları sıfatlardan münezzehtir
+39:10         # Sabredenlere mükâfatları hesapsız verilir
+40:44         # İşimi Allah'a havale ediyorum
+42:30         # Başınıza gelen musibet kendi ellerinizle işledikleriniz yüzündendir
+46:13         # Rabbimiz Allah'tır deyip dosdoğru olanlara korku yoktur
+47:7          # Siz Allah'a yardım ederseniz O da size yardım eder
+51:50         # Allah'a koşun
+52:48-49      # Rabbinin hükmüne sabret
+53:39-41      # İnsan için çalıştığından başkası yoktur
+55:26-27      # Yeryüzündeki her şey yok olacak, Rabbinin yüzü bakidir
+55:60         # İyiliğin karşılığı ancak iyiliktir
+63:9-10       # Mallarınız ve evlatlarınız sizi Allah'ı anmaktan alıkoymasın
+64:16         # Gücünüz yettiğince Allah'tan sakının
+68:4          # Sen elbette yüce bir ahlak üzeresin
+73:8-9        # Rabbinin adını an ve bütünüyle O'na yönel
+76:8-9        # Yemeği seve seve yoksula, yetime ve esire yedirirler
+79:40-41      # Nefsini kötü arzulardan alıkoyan için cennet
+87:14-17      # Arınan kurtuluşa ermiştir; ahiret daha hayırlıdır
+89:27-30      # Ey huzura ermiş nefis
+91:7-10       # Nefsini arındıran kurtuluşa ermiştir
+95:4-6        # İnsanı en güzel biçimde yarattık
+96:1-5        # Oku!
+99:7-8        # Zerre miktarı hayır, zerre miktarı şer
+113:1-5       # Felak suresi
+114:1-6       # Nâs suresi
+2:177         # İyilik yüzlerinizi doğuya ve batıya çevirmeniz değildir
+2:261         # Allah yolunda harcananın misali
+2:263         # Güzel bir söz ve bağışlama
+6:17          # Allah sana bir zarar dokundurursa
+16:96         # Sizin yanınızdakiler tükenir, Allah'ın katındakiler kalıcıdır
+17:9          # Bu Kur'an en doğru yola iletir
+22:46         # Gözler kör olmaz, kalpler kör olur
+24:22         # Affetsinler, hoş görsünler
+35:2          # Allah'ın insanlara açtığı rahmeti kimse tutamaz
+39:9          # Bilenlerle bilmeyenler bir olur mu?
+42:36         # Allah katındakiler daha hayırlı ve kalıcıdır
+45:15         # Kim salih amel işlerse kendi lehinedir
+57:20         # Dünya hayatı bir oyun ve eğlencedir
+58:11         # Allah iman edenleri ve ilim verilenleri derecelerle yükseltir
+62:9-10       # Cuma namazı ve sonrası
+65:7          # Allah zorluktan sonra kolaylık verecektir

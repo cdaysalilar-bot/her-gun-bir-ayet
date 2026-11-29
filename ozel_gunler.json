@@ -1,0 +1,25 @@
+{
+  "aciklama": "Diyanet İşleri Başkanlığı dini günler takvimi (2026-2027). Kandiller akşam, bayramlar sabah paylaşılır. Her yıl yeni tarihler eklenmeli.",
+  "gunler": [
+    {"tarih": "2026-12-10", "vakit": "aksam", "ad": "Regaib Kandili", "baslik": "REGAİB KANDİLİ",
+     "tebrik": "Üç aylarınız ve Regaib Kandiliniz mübarek olsun.", "ayetler": ["2:186", "40:60", "39:53"]},
+    {"tarih": "2027-01-04", "vakit": "aksam", "ad": "Miraç Kandili", "baslik": "MİRAÇ KANDİLİ",
+     "tebrik": "Miraç Kandiliniz mübarek olsun.", "ayetler": ["17:1", "53:13-18"]},
+    {"tarih": "2027-01-22", "vakit": "aksam", "ad": "Berat Kandili", "baslik": "BERAT KANDİLİ",
+     "tebrik": "Berat Kandiliniz mübarek olsun.", "ayetler": ["44:2-6", "39:53"]},
+    {"tarih": "2027-02-08", "vakit": "sabah", "ad": "Ramazan'ın ilk günü", "baslik": "HAYIRLI RAMAZANLAR",
+     "tebrik": "Ramazan-ı Şerif'iniz mübarek olsun.", "ayetler": ["2:185", "2:183"]},
+    {"tarih": "2027-03-05", "vakit": "aksam", "ad": "Kadir Gecesi", "baslik": "KADİR GECESİ",
+     "tebrik": "Kadir Gecemiz mübarek olsun.", "ayetler": ["97:1-5"]},
+    {"tarih": "2027-03-09", "vakit": "sabah", "ad": "Ramazan Bayramı", "baslik": "RAMAZAN BAYRAMI",
+     "tebrik": "Ramazan Bayramınız mübarek olsun.", "ayetler": ["10:57-58", "2:185"]},
+    {"tarih": "2027-05-16", "vakit": "sabah", "ad": "Kurban Bayramı", "baslik": "KURBAN BAYRAMI",
+     "tebrik": "Kurban Bayramınız mübarek olsun.", "ayetler": ["22:36-37", "108:1-3"]},
+    {"tarih": "2027-08-13", "vakit": "aksam", "ad": "Mevlid Kandili", "baslik": "MEVLİD KANDİLİ",
+     "tebrik": "Mevlid Kandiliniz mübarek olsun.", "ayetler": ["33:56", "21:107", "9:128-129"]},
+    {"tarih": "2027-12-02", "vakit": "aksam", "ad": "Regaib Kandili", "baslik": "REGAİB KANDİLİ",
+     "tebrik": "Üç aylarınız ve Regaib Kandiliniz mübarek olsun.", "ayetler": ["2:186", "40:60", "39:53"]},
+    {"tarih": "2027-12-24", "vakit": "aksam", "ad": "Miraç Kandili", "baslik": "MİRAÇ KANDİLİ",
+     "tebrik": "Miraç Kandiliniz mübarek olsun.", "ayetler": ["17:1", "53:13-18"]}
+  ]
+}
