@@ -101,12 +101,16 @@
    "ref": "3:139",
    "onay": true,
    "iptal": false,
-   "paylasildi": false,
+   "paylasildi": true,
    "gorseller": [
     "2026-12-03-sabah-1795988646-1.jpg"
    ],
    "aciklama": "“Gevşeklik göstermeyin, üzüntüye kapılmayın. Eğer inanmışsanız, üstün gelecek olan sizsiniz.”\n\n📖 Âl-i İmrân Suresi, 139. Ayet\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
-   "hazirlanma": "2026-11-30T00:44:07+03:00"
+   "hazirlanma": "2026-11-30T00:44:07+03:00",
+   "instagram_id": "18157938466534548",
+   "instagram_link": "https://www.instagram.com/p/Dgen39HmwdB/",
+   "facebook_id": "107357612166_1610933934395431",
+   "zaman": "2026-12-03T10:45:13+03:00"
   },
   "2026-12-03-aksam": {
    "tur": "ayet",
@@ -224,7 +228,8 @@
   "2:152": "2026-12-01",
   "2:153": "2026-12-01",
   "2:186": "2026-12-02",
-  "39:53": "2026-12-02"
+  "39:53": "2026-12-02",
+  "3:139": "2026-12-03"
  },
  "benim": [],
  "imlec": {
