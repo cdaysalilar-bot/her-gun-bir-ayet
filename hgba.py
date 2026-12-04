@@ -939,9 +939,21 @@ def temizlik(d):
 # =================================================================== paylaşım
 def gorsel_yukle(yol):
     with open(yol, "rb") as f:
-        b64 = base64.b64encode(f.read()).decode()
-    r = http(f"https://api.imgbb.com/1/upload?expiration=86400&key={gizli('IMGBB_KEY')}", {"image": b64}, zaman=120)
-    return r["data"]["url"]
+        ham = f.read()
+    try:
+        r = http(f"https://api.imgbb.com/1/upload?expiration=86400&key={gizli('IMGBB_KEY')}",
+                 {"image": base64.b64encode(ham).decode()}, zaman=120)
+        return r["data"]["url"]
+    except Exception as e:
+        log(f"imgbb kullanılamadı ({temizle(str(e))[:80]}), görsel Facebook üzerinden barındırılıyor")
+    # yedek yol: görseli sayfaya yayınlanmamış fotoğraf olarak yükle, Facebook'un verdiği adresi kullan
+    sayfa, tok = gizli("FB_PAGE_ID"), gizli("META_TOKEN")
+    fid = http(f"{GRAPH}/{sayfa}/photos", {"published": "false", "access_token": tok},
+               zaman=120, dosyalar={"source": (os.path.basename(yol), ham, "image/jpeg")})["id"]
+    resimler = http(f"{GRAPH}/{fid}?fields=images&access_token={tok}").get("images") or []
+    if not resimler:
+        raise RuntimeError("Facebook görsel adresi alınamadı")
+    return max(resimler, key=lambda x: x.get("width", 0))["source"]
 
 
 def ig_bekle(cid, tok):
@@ -1012,7 +1024,7 @@ def k_paylas(args):
     ay = ayarlar()
     hedefler = ["instagram"] + (["facebook"] if ay.get("facebook_paylas", True) else [])
     son_hata = None
-    for deneme in range(3):
+    for deneme in range(4):
         try:
             urller = [gorsel_yukle(os.path.join(KUYRUK, a)) for a in g["gorseller"]]
             if "instagram" in hedefler and not g.get("instagram_id"):
@@ -1039,7 +1051,7 @@ def k_paylas(args):
         except Exception as e:
             son_hata = e
             log(f"Deneme {deneme + 1} başarısız: {e}")
-            time.sleep(20)
+            time.sleep(45)
     yaz_json(DURUM, d)
     tg_yaz(d, f"❌ {etiket(anahtar)} paylaşılamadı.\nHata: {temizle(str(son_hata))[:500]}\n\n"
               f"GitHub'da Actions → Her Gün Bir Ayet → Run workflow ile 'paylas {vakit}' seçerek tekrar deneyebilirsiniz.")
