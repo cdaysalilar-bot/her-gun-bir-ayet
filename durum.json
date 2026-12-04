@@ -149,12 +149,22 @@
    "ref": "3:190-191",
    "onay": true,
    "iptal": false,
-   "paylasildi": false,
+   "paylasildi": true,
    "gorseller": [
     "2026-12-04-aksam-1795988649-1.jpg"
    ],
    "aciklama": "“(190) Göklerin ve yerin yaratılışında, gece ile gündüzün birbiri ardınca gelip gidişinde aklıselim sahipleri için gerçekten açık ibretler vardır. (191) Onlar, ayakta dururken, otururken, yanları üzerine yatarken (her vakit) Allah'ı anarlar, göklerin ve yerin yaratılışı hakkında derin derin düşünürler (ve şöyle derler:) Rabbimiz! Sen bunu boşuna yaratmadın. Seni tesbih ederiz. Bizi cehennem azabındankoru!”\n\n📖 Âl-i İmrân Suresi, 190-191. Ayetler\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
-   "hazirlanma": "2026-11-30T00:44:10+03:00"
+   "hazirlanma": "2026-11-30T00:44:10+03:00",
+   "instagram_id": "18102793493103359",
+   "instagram_link": "https://www.instagram.com/p/DgiSmPlke_1/",
+   "facebook_id": "107357612166_1612648340890657",
+   "zaman": "2026-12-04T20:56:17+03:00",
+   "hikaye_ig": [
+    "17932295373185966"
+   ],
+   "hikaye_fb": [
+    "1516553733671045"
+   ]
   },
   "2026-12-05-sabah": {
    "tur": "ayet",
@@ -235,7 +245,7 @@
     "umut",
     "gundogumu"
    ],
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [],
@@ -253,7 +263,7 @@
     "umut",
     "sukur"
    ],
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [],
@@ -271,7 +281,7 @@
     "tevekkul",
     "dua"
    ],
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [],
@@ -284,21 +294,27 @@
   },
   "2026-12-10-ogle": {
    "tur": "video",
-   "ref": "16:128",
+   "ref": "40:60",
    "temalar": [
-    "tevekkul",
-    "sabir"
+    "dua"
+   ],
+   "paylasildi": false,
+   "arka": 32,
+   "arka_ad": "Yıldızlar",
+   "sure": 21.0,
+   "hazirlanma": "2026-12-04T20:55:53+03:00",
+   "degisenler": [
+    "16:128",
+    "21:87"
+   ],
+   "arka_haric": [
+    12
    ],
    "onay": false,
    "iptal": false,
-   "paylasildi": false,
    "gorseller": [],
-   "video": "2026-12-10-ogle-1796406426.mp4",
-   "arka": 30,
-   "arka_ad": "Çöl",
-   "sure": 12.0,
-   "aciklama": "“Çünkü Allah, (kötülükten) sakınanlar ve güzel amel edenlerle beraberdir.”\n\n📖 Nahl Suresi, 128. Ayet\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
-   "hazirlanma": "2026-12-04T20:47:34+03:00"
+   "video": "2026-12-10-ogle-1796406918.mp4",
+   "aciklama": "“Rabbiniz şöyle buyurdu: Bana dua edin, kabul edeyim. Çünkü bana ibadeti bırakıp büyüklük taslayanlar aşağılanarak cehenneme gireceklerdir.”\n\n📖 Mü'min Suresi, 60. Ayet\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam"
   },
   "2026-12-11-ogle": {
    "tur": "video",
@@ -306,7 +322,7 @@
    "temalar": [
     "dua"
    ],
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [],
@@ -328,13 +344,15 @@
   "39:53": "2026-12-02",
   "3:139": "2026-12-03",
   "3:173": "2026-12-03",
-  "2:201": "2026-12-04"
+  "2:201": "2026-12-04",
+  "3:190": "2026-12-04",
+  "3:191": "2026-12-04"
  },
  "benim": [],
  "imlec": {
   "ayet": 15,
   "dua": 1,
-  "video": 13
+  "video": 15
  },
  "tg": {
   "mesaj": {
@@ -433,18 +451,18 @@
     "medya": [],
     "tip": "foto"
    },
-   "2026-12-10-ogle": {
-    "dugme": 102,
-    "medya": [],
-    "tip": "foto"
-   },
    "2026-12-11-ogle": {
     "dugme": 103,
     "medya": [],
     "tip": "foto"
+   },
+   "2026-12-10-ogle": {
+    "dugme": 109,
+    "medya": [],
+    "tip": "foto"
    }
   },
-  "offset": 611882853,
+  "offset": 611882866,
   "chat_id": 6596762004,
   "kullanici": 6596762004
  }

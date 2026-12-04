@@ -138,3 +138,33 @@
 [2026-12-04 20:47:34] 2026-12-10-ogle: video hazırlandı — 16:128 · arka plan 30) Çöl · 12.0 sn
 [2026-12-04 20:48:30] 2026-12-11-ogle: video hazırlandı — 20:25-28 · arka plan 4) Bulutlar · 19.7 sn
 [2026-12-04 20:48:30] Hazırlık bitti: 5 yeni paylaşım
+[2026-12-04 20:52:15] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
+[2026-12-04 20:52:15] Telegram: 2026-12-08-ogle -> ✔ Onaylandı
+[2026-12-04 20:52:16] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
+[2026-12-04 20:52:16] Telegram: 2026-12-09-ogle -> ✔ Onaylandı
+[2026-12-04 20:52:17] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
+[2026-12-04 20:52:40] 2026-12-10-ogle: video hazırlandı — 16:128 · arka plan 41) Sisli dağ · 12.0 sn
+[2026-12-04 20:52:43] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
+[2026-12-04 20:52:44] Telegram: 2026-12-11-ogle -> ✔ Onaylandı
+[2026-12-04 20:52:44] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
+[2026-12-04 20:53:01] 2026-12-10-ogle: video hazırlandı — 16:128 · arka plan 43) Sisli dağ · 12.0 sn
+[2026-12-04 20:53:04] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
+[2026-12-04 20:53:46] 2026-12-10-ogle: video hazırlandı — 21:87 · arka plan 12) Gün doğumu · 32.6 sn
+[2026-12-04 20:53:49] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
+[2026-12-04 20:54:39] 2026-12-10-ogle: video hazırlandı — 21:87 · arka plan 19) Yağmur · 32.6 sn
+[2026-12-04 20:54:43] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
+[2026-12-04 20:55:11] 2026-12-10-ogle: video hazırlandı — 40:60 · arka plan 12) Gün doğumu · 21.0 sn
+[2026-12-04 20:55:14] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
+[2026-12-04 20:55:15] Telegram: 2026-12-07-ogle -> ✔ Onaylandı
+[2026-12-04 20:55:16] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
+[2026-12-04 20:55:16] Telegram editMessageCaption hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message"}
+[2026-12-04 20:55:16] Telegram: 2026-12-08-ogle -> ✔ Onaylandı
+[2026-12-04 20:55:17] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
+[2026-12-04 20:55:17] Telegram editMessageCaption hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message"}
+[2026-12-04 20:55:17] Telegram: 2026-12-09-ogle -> ✔ Onaylandı
+[2026-12-04 20:55:18] Telegram answerCallbackQuery hata: <urlopen error [Errno 104] Connection reset by peer>
+[2026-12-04 20:55:53] 2026-12-10-ogle: video hazırlandı — 40:60 · arka plan 32) Yıldızlar · 21.0 sn
+[2026-12-04 20:56:12] 2026-12-04-aksam: INSTAGRAM paylaşıldı (18102793493103359)
+[2026-12-04 20:56:17] 2026-12-04-aksam: FACEBOOK paylaşıldı (107357612166_1612648340890657)
+[2026-12-04 20:56:31] 2026-12-04-aksam: Instagram hikâyesi paylaşıldı
+[2026-12-04 20:56:36] 2026-12-04-aksam: Facebook hikâyesi paylaşıldı
