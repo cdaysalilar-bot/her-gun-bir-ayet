@@ -14,7 +14,7 @@ on:
         required: true
         default: "telegram"
         type: choice
-        options: ["telegram", "hazirla", "paylas sabah", "paylas aksam", "test", "kuran_indir"]
+        options: ["telegram", "hazirla", "paylas sabah", "paylas aksam", "test", "kuran_indir", "ornek_ses"]
 
 permissions:
   contents: write
@@ -44,13 +44,15 @@ jobs:
             *)             K="telegram" ;;
           esac
           case "$K" in
-            telegram|hazirla|"paylas sabah"|"paylas aksam"|test|kuran_indir) ;;
+            telegram|hazirla|"paylas sabah"|"paylas aksam"|test|kuran_indir|ornek_ses) ;;
             *) echo "Geçersiz komut: $K"; exit 1 ;;
           esac
           echo "komut=$K" >> "$GITHUB_OUTPUT"
 
       - name: Gerekli paket
-        run: pip install --quiet --disable-pip-version-check pillow
+        run: |
+          pip install --quiet --disable-pip-version-check pillow
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
       - name: Çalıştır
         env:
