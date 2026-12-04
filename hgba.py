@@ -1169,8 +1169,50 @@ def k_ornek_ses(args):
     log(f"Toplam {n} dinleti gönderildi")
 
 
+def k_video_ornekleri(args):
+    """video/adaylar.json'daki arka plan adaylarından 6 sn'lik numaralı önizlemeler yapıp Telegram'a albüm olarak yollar."""
+    import subprocess, tempfile
+    d = durum()
+    chat = d["tg"].get("chat_id")
+    adaylar = oku_json(os.path.join("video", "adaylar.json"), [])
+    if not chat or not adaylar:
+        log("Telegram bağlı değil ya da aday listesi yok")
+        return
+    tg_yaz(d, f"🎬 Arka plan video adayları ({len(adaylar)} adet). Her videonun altında numarası ve konusu yazıyor.\n"
+              f"Beğendiklerinizin numaralarını not edin (örn. 1, 4, 13, 22…).")
+    gecici = tempfile.mkdtemp()
+    hazir = []
+    for a in adaylar:
+        try:
+            ham = ham_indir(a["onizleme"], zaman=120)
+            giris = os.path.join(gecici, f"g{a['no']}.mp4")
+            cikis = os.path.join(gecici, f"o{a['no']}.mp4")
+            open(giris, "wb").write(ham)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", giris, "-t", "6", "-an",
+                            "-vf", "scale=360:640:force_original_aspect_ratio=increase,crop=360:640,fps=25",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p",
+                            "-movflags", "+faststart", cikis], check=True)
+            hazir.append((a, cikis))
+        except Exception as e:
+            log(f"{a['no']}: önizleme yapılamadı ({temizle(str(e))[:80]})")
+    for i in range(0, len(hazir), 10):
+        grup = hazir[i:i + 10]
+        medya, dosyalar = [], {}
+        for a, yol in grup:
+            ad = f"v{a['no']}"
+            medya.append({"type": "video", "media": f"attach://{ad}", "caption": f"{a['no']}) {a['kategori']}",
+                          "width": 360, "height": 640, "supports_streaming": True})
+            dosyalar[ad] = (f"{ad}.mp4", open(yol, "rb").read(), "video/mp4")
+        try:
+            tg("sendMediaGroup", chat_id=chat, media=medya, dosyalar=dosyalar)
+            log(f"{grup[0][0]['no']}–{grup[-1][0]['no']} gönderildi")
+        except Exception as e:
+            log(f"Albüm gönderilemedi: {e}")
+    log(f"Toplam {len(hazir)}/{len(adaylar)} önizleme gönderildi")
+
+
 KOMUTLAR = {"hazirla": k_hazirla, "telegram": k_telegram, "paylas": k_paylas, "kuran_indir": k_kuran_indir,
-            "test": k_test, "ornek_ses": k_ornek_ses}
+            "test": k_test, "ornek_ses": k_ornek_ses, "video_ornekleri": k_video_ornekleri}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in KOMUTLAR:
