@@ -1618,9 +1618,46 @@ def facebook_reels(yol, aciklama):
     return vid
 
 
+def k_reels_dene(args):
+    """Reels yükleme yolunu yayınlamadan dener: video üretir, Instagram'a ve Facebook'a yükler, yayınlamaz."""
+    d = durum()
+    secim = video_sec(d, bugun(), set())
+    with tempfile.TemporaryDirectory() as td:
+        ses, cikti = os.path.join(td, "s.mp3"), os.path.join(td, "r.mp4")
+        ses_birlestir(secim["ref"], ses)
+        arka = arka_sec(d, secim["temalar"])
+        sure = video_uret(secim, os.path.join(ARKA_DIR, arka["dosya"]), ses, cikti)
+        ham = open(cikti, "rb").read()
+        sonuc = [f"Video: {ref_etiket(secim['ref'])} · {arka['no']}) {arka['kategori']} · {sure:.1f} sn · "
+                 f"{len(ham) // 1024} KB"]
+        ig, fb, tok = gizli("IG_ID"), gizli("FB_PAGE_ID"), gizli("META_TOKEN")
+        try:
+            r = http(f"{GRAPH}/{ig}/media", {"media_type": "REELS", "upload_type": "resumable",
+                                              "caption": "deneme", "access_token": tok})
+            adres = r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH.rsplit('/', 1)[-1]}/{r['id']}"
+            http_ham(adres, ham, {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(ham))})
+            ig_bekle(r["id"], tok, deneme=100)
+            sonuc.append("✅ Instagram Reels: yükleme ve işleme başarılı (yayınlanmadı)")
+        except Exception as e:
+            sonuc.append(f"❌ Instagram Reels: {temizle(str(e))[:300]}")
+        try:
+            b = http(f"{GRAPH}/{fb}/video_reels", {"upload_phase": "start", "access_token": tok})
+            adres = b.get("upload_url") or f"https://rupload.facebook.com/video-upload/{GRAPH.rsplit('/', 1)[-1]}/{b['video_id']}"
+            http_ham(adres, ham, {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(ham))})
+            sonuc.append("✅ Facebook Reels: yükleme başarılı (yayınlanmadı)")
+        except Exception as e:
+            sonuc.append(f"❌ Facebook Reels: {temizle(str(e))[:300]}")
+    for x in sonuc:
+        log(x)
+    tg_yaz(d, "🧪 Reels deneme\n" + "\n".join(sonuc))
+    if any(x.startswith("❌") for x in sonuc):
+        raise SystemExit(1)
+
+
 KOMUTLAR = {"hazirla": k_hazirla, "telegram": k_telegram, "paylas": k_paylas, "kuran_indir": k_kuran_indir,
             "test": k_test, "ornek_ses": k_ornek_ses, "video_ornekleri": k_video_ornekleri,
-            "ornek_video": k_ornek_video, "kutuphane": k_kutuphane}
+            "ornek_video": k_ornek_video, "kutuphane": k_kutuphane,
+            "reels_dene": k_reels_dene}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in KOMUTLAR:
