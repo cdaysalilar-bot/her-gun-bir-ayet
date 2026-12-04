@@ -1091,6 +1091,8 @@ def k_paylas(args):
             tg_kart_guncelle(d, anahtar)
             tg_yaz(d, f"📤 Paylaşıldı: {etiket(anahtar)}\n" + (g.get("ref") and f"📖 {ref_etiket(g['ref'])}\n" or "")
                    + (g.get("instagram_link") or ""), link_preview_options={"is_disabled": True})
+            hikaye_paylas(d, anahtar, g)
+            yaz_json(DURUM, d)
             return
         except Exception as e:
             son_hata = e
@@ -1618,6 +1620,97 @@ def facebook_reels(yol, aciklama):
     return vid
 
 
+def hikaye_gorseli(yol, tur, cikti):
+    """1080x1350 ayet görselini 1080x1920 hikâye zeminine yerleştirir."""
+    from PIL import Image
+    r1, r2, _, _ = TEMALAR.get(tur, TEMALAR["ayet"])
+    c1 = tuple(int(r1[i:i + 2], 16) for i in (1, 3, 5))
+    c2 = tuple(int(r2[i:i + 2], 16) for i in (1, 3, 5))
+    serit = Image.new("RGB", (1, 1920))
+    for y in range(1920):
+        serit.putpixel((0, y), tuple(int(c1[k] + (c2[k] - c1[k]) * y / 1919) for k in range(3)))
+    zemin = serit.resize((1080, 1920))
+    slayt = Image.open(yol).convert("RGB").resize((1080, 1350))
+    zemin.paste(slayt, (0, 285))
+    zemin.save(cikti, "JPEG", quality=92)
+
+
+def ig_hikaye_video(yol):
+    ig, tok = gizli("IG_ID"), gizli("META_TOKEN")
+    ham = open(yol, "rb").read()
+    r = http(f"{GRAPH}/{ig}/media", {"media_type": "STORIES", "upload_type": "resumable", "access_token": tok})
+    adres = r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH.rsplit('/', 1)[-1]}/{r['id']}"
+    http_ham(adres, ham, {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(ham))})
+    ig_bekle(r["id"], tok, deneme=100)
+    return http(f"{GRAPH}/{ig}/media_publish", {"creation_id": r["id"], "access_token": tok})["id"]
+
+
+def ig_hikaye_gorsel(url):
+    ig, tok = gizli("IG_ID"), gizli("META_TOKEN")
+    cid = http(f"{GRAPH}/{ig}/media", {"media_type": "STORIES", "image_url": url, "access_token": tok})["id"]
+    ig_bekle(cid, tok)
+    return http(f"{GRAPH}/{ig}/media_publish", {"creation_id": cid, "access_token": tok})["id"]
+
+
+def fb_hikaye_video(yol):
+    sayfa, tok = gizli("FB_PAGE_ID"), gizli("META_TOKEN")
+    ham = open(yol, "rb").read()
+    bas = http(f"{GRAPH}/{sayfa}/video_stories", {"upload_phase": "start", "access_token": tok})
+    vid = bas["video_id"]
+    adres = bas.get("upload_url") or f"https://rupload.facebook.com/video-upload/{GRAPH.rsplit('/', 1)[-1]}/{vid}"
+    http_ham(adres, ham, {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(ham))})
+    r = http(f"{GRAPH}/{sayfa}/video_stories", {"upload_phase": "finish", "video_id": vid, "access_token": tok})
+    return r.get("post_id") or vid
+
+
+def fb_hikaye_gorsel(yol):
+    sayfa, tok = gizli("FB_PAGE_ID"), gizli("META_TOKEN")
+    fid = http(f"{GRAPH}/{sayfa}/photos", {"published": "false", "access_token": tok},
+               zaman=120, dosyalar={"source": ("hikaye.jpg", open(yol, "rb").read(), "image/jpeg")})["id"]
+    r = http(f"{GRAPH}/{sayfa}/photo_stories", {"photo_id": fid, "access_token": tok})
+    return r.get("post_id") or fid
+
+
+def hikaye_paylas(d, anahtar, g):
+    """Paylaşımı Instagram ve Facebook hikâyesine de koyar. Hata olursa ana paylaşımı etkilemez."""
+    ay = ayarlar()
+    if not ay.get("hikaye_paylas", True):
+        return
+    if not g.get("video") and not ay.get("hikaye_gorsel", True):
+        return
+    hedefler = ["instagram"] + (["facebook"] if ay.get("facebook_paylas", True) else [])
+    hatalar = []
+    with tempfile.TemporaryDirectory() as td:
+        gorseller = []
+        if not g.get("video"):
+            for i, a in enumerate(g.get("gorseller", [])[:4]):
+                y = os.path.join(td, f"h{i}.jpg")
+                hikaye_gorseli(os.path.join(KUYRUK, a), g.get("tur", "ayet"), y)
+                gorseller.append(y)
+        if "instagram" in hedefler and not g.get("hikaye_ig"):
+            try:
+                if g.get("video"):
+                    g["hikaye_ig"] = [ig_hikaye_video(os.path.join(KUYRUK, g["video"]))]
+                else:
+                    g["hikaye_ig"] = [ig_hikaye_gorsel(gorsel_yukle(y)) for y in gorseller]
+                log(f"{anahtar}: Instagram hikâyesi paylaşıldı")
+            except Exception as e:
+                hatalar.append(f"Instagram: {temizle(str(e))[:200]}")
+        if "facebook" in hedefler and not g.get("hikaye_fb"):
+            try:
+                if g.get("video"):
+                    g["hikaye_fb"] = [fb_hikaye_video(os.path.join(KUYRUK, g["video"]))]
+                else:
+                    g["hikaye_fb"] = [fb_hikaye_gorsel(y) for y in gorseller]
+                log(f"{anahtar}: Facebook hikâyesi paylaşıldı")
+            except Exception as e:
+                hatalar.append(f"Facebook: {temizle(str(e))[:200]}")
+    if hatalar:
+        for h in hatalar:
+            log(f"{anahtar}: hikâye paylaşılamadı — {h}")
+        tg_yaz(d, f"⚠️ {etiket(anahtar)} gönderisi paylaşıldı ama hikâyeye konamadı:\n" + "\n".join(hatalar))
+
+
 def k_reels_dene(args):
     """Reels yükleme yolunu yayınlamadan dener: video üretir, Instagram'a ve Facebook'a yükler, yayınlamaz."""
     d = durum()
@@ -1640,6 +1733,14 @@ def k_reels_dene(args):
             sonuc.append("✅ Instagram Reels: yükleme ve işleme başarılı (yayınlanmadı)")
         except Exception as e:
             sonuc.append(f"❌ Instagram Reels: {temizle(str(e))[:300]}")
+        try:
+            r = http(f"{GRAPH}/{ig}/media", {"media_type": "STORIES", "upload_type": "resumable", "access_token": tok})
+            adres = r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH.rsplit('/', 1)[-1]}/{r['id']}"
+            http_ham(adres, ham, {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(ham))})
+            ig_bekle(r["id"], tok, deneme=100)
+            sonuc.append("✅ Instagram hikâye: yükleme ve işleme başarılı (yayınlanmadı)")
+        except Exception as e:
+            sonuc.append(f"❌ Instagram hikâye: {temizle(str(e))[:300]}")
         try:
             b = http(f"{GRAPH}/{fb}/video_reels", {"upload_phase": "start", "access_token": tok})
             adres = b.get("upload_url") or f"https://rupload.facebook.com/video-upload/{GRAPH.rsplit('/', 1)[-1]}/{b['video_id']}"
