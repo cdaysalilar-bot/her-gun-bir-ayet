@@ -1,0 +1,81 @@
+# HER GÜN BİR AYET — öğle Reels videoları için ayet listesi
+# Biçim:  SureNo:Ayet(-Ayet) | tema1, tema2
+# Temalar arka plan videosunun seçiminde kullanılır:
+#   umut, sabir, tevekkul, huzur, sukur, dua, rahmet, tefekkur, kudret, ahiret, tovbe, rizik, infak
+# Doğrudan bir görüntü geçiyorsa video türü de yazılabilir (o tür öncelikli seçilir):
+#   bulut, gundogumu, deniz, yagmur, orman, col, yildiz, selale, dag, basak
+# Tilaveti 45 saniyeden uzun olan ayetler otomatik olarak atlanır.
+
+94:5-6     | umut, sabir, gundogumu
+93:3-5     | umut, gundogumu
+93:6-8     | umut, sukur
+94:7-8     | tevekkul, dua
+13:28      | huzur
+2:152      | sukur, huzur
+2:153      | sabir
+2:186      | dua, umut
+2:45       | sabir, dua
+3:139      | umut
+3:173      | tevekkul
+16:128     | tevekkul, sabir
+20:25-28   | dua
+21:87      | dua, tovbe
+40:60      | dua
+50:16      | huzur, tefekkur
+55:13      | sukur, tefekkur
+55:26-27   | ahiret
+67:1-2     | kudret, tefekkur
+112:1-4    | tefekkur
+103:1-3    | sabir, ahiret
+99:7-8     | ahiret
+29:69      | umut
+33:41-42   | huzur, dua
+14:7       | sukur, rizik
+11:115     | sabir
+2:261      | infak, rizik, basak
+30:21      | huzur
+50:9       | rahmet, rizik, yagmur
+78:14-16   | rahmet, rizik, yagmur
+25:48      | rahmet, yagmur
+21:30      | kudret, tefekkur, selale
+41:53      | tefekkur
+51:47      | kudret, yildiz
+51:49      | tefekkur
+36:38-40   | tefekkur, kudret, yildiz
+55:19-20   | kudret, deniz
+18:109     | kudret, deniz
+17:44      | tefekkur
+2:156-157  | sabir
+9:51       | tevekkul
+33:3       | tevekkul
+11:6       | rizik
+62:10      | rizik
+51:58      | rizik
+71:10-12   | tovbe, rahmet, yagmur
+39:53      | tovbe, umut
+4:110      | tovbe
+3:133      | tovbe, ahiret
+110:3      | tovbe
+7:23       | dua, tovbe
+113:1-5    | dua
+114:1-6    | dua
+97:1-5     | tefekkur, yildiz
+108:1-3    | sukur
+2:201      | dua
+3:8        | dua
+14:40-41   | dua
+17:24      | dua
+18:10      | dua, col
+23:118     | dua, tovbe
+21:107     | rahmet
+15:49      | rahmet, tovbe
+40:44      | tevekkul
+2:115      | tefekkur
+20:46      | tevekkul
+26:80      | sukur
+3:190      | tefekkur, yildiz
+24:41      | tefekkur
+35:2       | rahmet
+16:18      | sukur
+57:4       | kudret, tefekkur
+65:7       | umut, rizik
