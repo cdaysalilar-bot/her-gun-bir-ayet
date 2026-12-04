@@ -68,8 +68,10 @@ SURE_TAKMA = {"aliimran": 3, "alimran": 3, "imran": 3, "elemnesrah": 94, "serh":
 
 MEAL_ADLARI = {"tr.diyanet": "Diyanet İşleri", "tr.vakfi": "Diyanet Vakfı", "tr.yazir": "Elmalılı Hamdi Yazır",
                "tr.ates": "Süleyman Ateş", "tr.yildirim": "Suat Yıldırım"}
-VAKITLER = ["sabah", "aksam"]
-VAKIT_AD = {"sabah": "Sabah", "aksam": "Akşam"}
+VAKITLER = ["sabah", "ogle", "aksam"]
+VAKIT_AD = {"sabah": "Sabah", "ogle": "Öğle", "aksam": "Akşam"}
+VAKIT_SAAT = {"sabah": "08:30", "ogle": "12:30", "aksam": "20:00"}
+VAKIT_IKON = {"sabah": "☀️", "ogle": "🎬", "aksam": "🌙"}
 GUN_AD = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 AY_AD = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım",
          "Aralık"]
@@ -360,6 +362,8 @@ def gonderi_sec(d, tarih, vakit, haric=(), benimsiz=False):
     meal_kodu = ay.get("meal", "tr.vakfi")
     anahtar = f"{tarih.isoformat()}-{vakit}"
     planda = plan_kumesi(d, haric=anahtar)
+    if vakit == "ogle":
+        return video_sec(d, tarih, planda, haric)
     # 1) özel gün
     og = ozel_gun(tarih, vakit)
     if og:
@@ -552,6 +556,8 @@ def gonderi_hazirla(d, anahtar, secim):
     ay = ayarlar()
     meal_kodu = ay.get("meal", "tr.vakfi")
     font_hazirla()
+    if secim["tur"] == "video":
+        return video_gonderi_hazirla(d, anahtar, secim)
     parcalar = parcalar_getir(secim["ref"], meal_kodu) if secim.get("ref") else []
     slaytlar = slaytlara_bol(secim, parcalar)
     os.makedirs(KUYRUK, exist_ok=True)
@@ -626,11 +632,11 @@ def tg_yaz(d, metin, **ek):
 def etiket(anahtar):
     gun, vakit = anahtar[:10], anahtar[11:]
     t = dt.date.fromisoformat(gun)
-    saat = ayarlar().get("paylasim_saatleri", {}).get(vakit, {"sabah": "08:30", "aksam": "20:00"}[vakit])
-    return f"{'☀️' if vakit == 'sabah' else '🌙'} {GUN_AD[t.weekday()]} {t.day} {AY_AD[t.month]} · {VAKIT_AD[vakit]} {saat}"
+    saat = ayarlar().get("paylasim_saatleri", {}).get(vakit, VAKIT_SAAT[vakit])
+    return f"{VAKIT_IKON[vakit]} {GUN_AD[t.weekday()]} {t.day} {AY_AD[t.month]} · {VAKIT_AD[vakit]} {saat}"
 
 
-TUR_AD = {"ayet": "Ayet", "dua": "🤲 Kur'an'dan Bir Dua", "benim": "⭐ Sizin ayetiniz", "ozel": "🌙 Özel gün"}
+TUR_AD = {"ayet": "Ayet", "video": "🎬 Reels videosu", "dua": "🤲 Kur'an'dan Bir Dua", "benim": "⭐ Sizin ayetiniz", "ozel": "🌙 Özel gün"}
 
 
 def durum_satiri(g):
@@ -644,12 +650,13 @@ def durum_satiri(g):
 def dugmeler(anahtar, g):
     if g.get("paylasildi"):
         return {"inline_keyboard": []}
+    ek = [[{"text": "🎞 Arka planı değiştir", "callback_data": f"v|{anahtar}"}]] if g.get("video") else []
     if g.get("onay") or g.get("iptal"):
         return {"inline_keyboard": [[{"text": "↩ Geri al", "callback_data": f"g|{anahtar}"},
-                                     {"text": "↻ Değiştir", "callback_data": f"d|{anahtar}"}]]}
+                                     {"text": "↻ Değiştir", "callback_data": f"d|{anahtar}"}]] + ek}
     return {"inline_keyboard": [[{"text": "✔ Onayla", "callback_data": f"o|{anahtar}"},
                                  {"text": "↻ Değiştir", "callback_data": f"d|{anahtar}"},
-                                 {"text": "✕ Atla", "callback_data": f"a|{anahtar}"}]]}
+                                 {"text": "✕ Atla", "callback_data": f"a|{anahtar}"}]] + ek}
 
 
 def kart_metni(anahtar, g):
@@ -674,8 +681,15 @@ def tg_kart_gonder(d, anahtar):
         for mid in eski.get("medya", []) + [eski.get("dugme")]:
             if mid:
                 tg_guvenli("deleteMessage", chat_id=sohbet, message_id=mid)
-    yollar = [os.path.join(KUYRUK, a) for a in g["gorseller"]]
     metin = kart_metni(anahtar, g)
+    if g.get("video"):
+        with open(os.path.join(KUYRUK, g["video"]), "rb") as f:
+            r = tg("sendVideo", dosyalar={"video": ("reels.mp4", f.read(), "video/mp4")}, chat_id=sohbet,
+                   caption=metin[:1020], width=1080, height=1920, supports_streaming=True,
+                   reply_markup=dugmeler(anahtar, g))
+        d["tg"]["mesaj"][anahtar] = {"dugme": r["message_id"], "medya": [], "tip": "foto"}
+        return
+    yollar = [os.path.join(KUYRUK, a) for a in g["gorseller"]]
     if len(yollar) == 1 and len(metin) <= 1000:
         with open(yollar[0], "rb") as f:
             r = tg("sendPhoto", dosyalar={"photo": ("ayet.jpg", f.read(), "image/jpeg")}, chat_id=sohbet,
@@ -699,7 +713,7 @@ def tg_kart_guncelle(d, anahtar):
     metod = "editMessageCaption" if kayit["tip"] == "foto" else "editMessageText"
     alan = "caption" if kayit["tip"] == "foto" else "text"
     tg_guvenli(metod, chat_id=d["tg"]["chat_id"], message_id=kayit["dugme"], reply_markup=dugmeler(anahtar, g),
-               **{alan: kart_metni(anahtar, g)})
+               **{alan: kart_metni(anahtar, g)[:1020] if alan == "caption" else kart_metni(anahtar, g)})
 
 
 def sure_bul(ad):
@@ -839,6 +853,11 @@ def tg_dugme_isle(d, sorgu):
         g["onay"], g["iptal"] = False, True
     elif islem == "g":
         g["onay"], g["iptal"] = False, False
+    elif islem == "v" and g.get("video"):
+        g["arka_haric"] = (g.get("arka_haric", []) + [g.get("arka")])[-20:]
+        video_gonderi_hazirla(d, anahtar, g, arka_haric=g["arka_haric"])
+        tg_kart_gonder(d, anahtar)
+        return
     elif islem == "d":
         haric = tuple(x for x in (g.get("ref"), g.get("benim_id")) if x) + tuple(g.get("degisenler", []))
         tarih, vakit = dt.date.fromisoformat(anahtar[:10]), anahtar[11:]
@@ -890,9 +909,20 @@ def k_telegram(args=None, d=None):
 
 
 # =================================================================== haftalık hazırlık
+def vakit_var_mi(tarih, vakit):
+    if vakit != "ogle":
+        return True
+    ay = ayarlar()
+    return bool(ay.get("video_aktif", True)) and tarih.weekday() in ay.get("video_gunleri", [0, 1, 2, 3, 4])
+
+
 def k_hazirla(args=None):
     d = durum()
     k_telegram(d=d)
+    try:
+        kutuphane_guncelle(sessiz=True)
+    except Exception as e:
+        log(f"Kütüphane güncellenemedi: {e}")
     ay = ayarlar()
     gun_sayisi = int(ay.get("hafta_gun_sayisi", 7))
     yeni = []
@@ -901,10 +931,10 @@ def k_hazirla(args=None):
         tarih = bugun() + dt.timedelta(days=i)
         for vakit in VAKITLER:
             anahtar = f"{tarih.isoformat()}-{vakit}"
-            if anahtar in d["gunler"]:
+            if anahtar in d["gunler"] or not vakit_var_mi(tarih, vakit):
                 continue
             if i == 0:  # bugün: yalnızca saatine en az 45 dk olan paylaşımlar
-                s, dk = map(int, saatler.get(vakit, {"sabah": "08:30", "aksam": "20:00"}[vakit]).split(":"))
+                s, dk = map(int, saatler.get(vakit, VAKIT_SAAT[vakit]).split(":"))
                 if simdi().replace(tzinfo=None) >= dt.datetime.combine(tarih, dt.time(s, dk)) - dt.timedelta(minutes=45):
                     continue
             gonderi_hazirla(d, anahtar, gonderi_sec(d, tarih, vakit))
@@ -928,7 +958,7 @@ def temizlik(d):
     sinir = (bugun() - dt.timedelta(days=21)).isoformat()
     for k in list(d["gunler"]):
         if k[:10] < sinir:
-            for a in d["gunler"][k].get("gorseller", []):
+            for a in d["gunler"][k].get("gorseller", []) + [x for x in [d["gunler"][k].get("video")] if x]:
                 y = os.path.join(KUYRUK, a)
                 if os.path.exists(y):
                     os.remove(y)
@@ -956,8 +986,8 @@ def gorsel_yukle(yol):
     return max(resimler, key=lambda x: x.get("width", 0))["source"]
 
 
-def ig_bekle(cid, tok):
-    for _ in range(40):
+def ig_bekle(cid, tok, deneme=40):
+    for _ in range(deneme):
         s = http(f"{GRAPH}/{cid}?fields=status_code&access_token={tok}")
         if s.get("status_code") == "FINISHED":
             return
@@ -1003,7 +1033,7 @@ def facebook_paylas(urller, aciklama):
 
 
 def k_paylas(args):
-    vakit = args[0] if args and args[0] in VAKITLER else ("sabah" if simdi().hour < 14 else "aksam")
+    vakit = args[0] if args and args[0] in VAKITLER else ("sabah" if simdi().hour < 11 else "ogle" if simdi().hour < 15 else "aksam")
     d = k_telegram(d=durum())  # önce son onayları işle
     anahtar = f"{bugun().isoformat()}-{vakit}"
     g = d["gunler"].get(anahtar)
@@ -1026,7 +1056,21 @@ def k_paylas(args):
     son_hata = None
     for deneme in range(4):
         try:
-            urller = [gorsel_yukle(os.path.join(KUYRUK, a)) for a in g["gorseller"]]
+            if g.get("video"):
+                yol = os.path.join(KUYRUK, g["video"])
+                if "instagram" in hedefler and not g.get("instagram_id"):
+                    g["instagram_id"], g["instagram_link"] = instagram_reels(yol, g["aciklama"])
+                    yaz_json(DURUM, d)
+                    log(f"{anahtar}: INSTAGRAM Reels paylaşıldı ({g['instagram_id']})")
+                if "facebook" in hedefler and not g.get("facebook_id"):
+                    g["facebook_id"] = facebook_reels(yol, g["aciklama"])
+                    yaz_json(DURUM, d)
+                    log(f"{anahtar}: FACEBOOK Reels paylaşıldı ({g['facebook_id']})")
+                if g.get("arka"):
+                    d.setdefault("arka_gecmis", {})[str(g["arka"])] = bugun().isoformat()
+                urller = []
+            else:
+                urller = [gorsel_yukle(os.path.join(KUYRUK, a)) for a in g["gorseller"]]
             if "instagram" in hedefler and not g.get("instagram_id"):
                 g["instagram_id"], g["instagram_link"] = instagram_paylas(urller, g["aciklama"])
                 yaz_json(DURUM, d)
@@ -1331,9 +1375,252 @@ def k_ornek_video(args):
            dosyalar={"video": ("reels.mp4", open(cikti, "rb").read(), "video/mp4")})
 
 
+# =================================================================== video kütüphanesi ve Reels paylaşımı
+VIDEO_AYET_LISTESI = os.path.join(KOK, "video_ayetler.txt")
+ARKA_DIR = os.path.join(VIDEO_DIR, "arka")
+KUTUPHANE = os.path.join(VIDEO_DIR, "kutuphane.json")
+SECILEN_ARKALAR = [4, 9, 10, 12, 13, 16, 19, 21, 24, 26, 30, 32, 33, 34, 40, 41, 43, 44, 45, 46, 47, 48, 49]
+KATEGORI_TEMA = {  # kategori -> (kısa ad, temalar)
+    "Bulutlar": ("bulut", ["tefekkur", "rahmet", "huzur", "dua"]),
+    "Gün doğumu": ("gundogumu", ["umut", "sukur", "tovbe", "dua"]),
+    "Deniz": ("deniz", ["kudret", "tefekkur", "ahiret"]),
+    "Yağmur": ("yagmur", ["rahmet", "tovbe", "rizik"]),
+    "Orman": ("orman", ["huzur", "sukur", "tefekkur"]),
+    "Çöl": ("col", ["sabir", "tevekkul", "ahiret"]),
+    "Yıldızlar": ("yildiz", ["tefekkur", "kudret", "ahiret", "dua"]),
+    "Su/Şelale": ("selale", ["rahmet", "huzur", "rizik"]),
+    "Sisli dağ": ("dag", ["sabir", "tevekkul", "huzur", "kudret", "dua"]),
+    "Başak tarlası": ("basak", ["rizik", "infak", "sukur"]),
+}
+VIDEO_MAKS_SES = 45  # saniye; daha uzun tilavetli ayetler videoya alınmaz
+ARKA_TEKRAR_GUN = 14
+
+
+def video_liste_oku():
+    """video_ayetler.txt: 'ref | tema1, tema2' satırları -> [(ref, [temalar])]"""
+    sonuc = []
+    if not os.path.exists(VIDEO_AYET_LISTESI):
+        return sonuc
+    for satir in open(VIDEO_AYET_LISTESI, encoding="utf-8"):
+        satir = satir.split("#")[0].strip()
+        if not satir:
+            continue
+        ref_k, _, tema_k = satir.partition("|")
+        try:
+            s_, a1, a2 = ref_coz(ref_k.strip())
+        except ValueError:
+            log(f"video_ayetler.txt: geçersiz satır atlandı: {satir}")
+            continue
+        sonuc.append((ref_metni(s_, a1, a2), [t.strip() for t in tema_k.split(",") if t.strip()]))
+    return sonuc
+
+
+def ses_dosyalari(ref):
+    s, a1, a2 = ref_coz(ref)
+    return [os.path.join(SES_DIR, f"{s:03d}{a:03d}.mp3") for a in range(a1, a2 + 1)]
+
+
+def ses_suresi(ref):
+    """Kütüphanedeki tilavetin toplam süresi; eksik dosya varsa None."""
+    sureler = oku_json(os.path.join(SES_DIR, "sureler.json"), {})
+    toplam = 0.0
+    for y in ses_dosyalari(ref):
+        ad = os.path.basename(y)
+        if not os.path.exists(y):
+            return None
+        toplam += sureler.get(ad) or sure_olc(y)
+    return toplam
+
+
+def ses_birlestir(ref, hedef):
+    yollar = ses_dosyalari(ref)
+    with tempfile.TemporaryDirectory() as td:
+        liste = os.path.join(td, "liste.txt")
+        open(liste, "w").write("".join(f"file '{os.path.abspath(y)}'\n" for y in yollar))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", liste,
+                        "-ac", "2", "-ar", "44100", "-b:a", "160k", hedef], check=True)
+
+
+def kutuphane_guncelle(sessiz=False):
+    """Seçilen arka plan videolarını ve video listesindeki ayetlerin Huzeyfi tilavetlerini bir kez indirir."""
+    os.makedirs(ARKA_DIR, exist_ok=True)
+    os.makedirs(SES_DIR, exist_ok=True)
+    adaylar = {a["no"]: a for a in oku_json(os.path.join(VIDEO_DIR, "adaylar.json"), [])}
+    kut = {str(k["no"]): k for k in oku_json(KUTUPHANE, [])}
+    yeni_video = yeni_ses = 0
+    hatalar = []
+    for no in SECILEN_ARKALAR:
+        dosya = os.path.join(ARKA_DIR, f"{no}.mp4")
+        if str(no) in kut and os.path.exists(dosya):
+            continue
+        a = adaylar.get(no)
+        if not a:
+            continue
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                giris = os.path.join(td, "g.mp4")
+                for deneme in range(3):
+                    try:
+                        open(giris, "wb").write(ham_indir(a["hd"], zaman=300))
+                        break
+                    except Exception:
+                        if deneme == 2:
+                            raise
+                        time.sleep(5)
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", giris, "-t", "25", "-an",
+                                "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30",
+                                "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-pix_fmt", "yuv420p",
+                                "-movflags", "+faststart", dosya], check=True)
+            kisa, temalar = KATEGORI_TEMA.get(a["kategori"], ("", []))
+            kut[str(no)] = {"no": no, "kategori": a["kategori"], "kisa": kisa, "temalar": temalar,
+                            "dosya": f"{no}.mp4", "sure": round(sure_olc(dosya), 1)}
+            yeni_video += 1
+            log(f"Arka plan videosu eklendi: {no}) {a['kategori']} ({os.path.getsize(dosya) // 1024} KB)")
+        except Exception as e:
+            hatalar.append(f"video {no}: {temizle(str(e))[:80]}")
+    yaz_json(KUTUPHANE, sorted(kut.values(), key=lambda k: k["no"]))
+    sureler = oku_json(os.path.join(SES_DIR, "sureler.json"), {})
+    for ref, _ in video_liste_oku():
+        s, a1, a2 = ref_coz(ref)
+        for a in range(a1, a2 + 1):
+            ad = f"{s:03d}{a:03d}.mp3"
+            y = os.path.join(SES_DIR, ad)
+            if os.path.exists(y) and ad in sureler:
+                continue
+            for k in HAFIZ_KLASORLERI:
+                try:
+                    veri = ham_indir(f"https://everyayah.com/data/{k}/{ad}")
+                    if len(veri) < 2000:
+                        raise RuntimeError("boş dosya")
+                    open(y, "wb").write(veri)
+                    sure = sure_olc(y)
+                    if sure < 0.5:
+                        raise RuntimeError("bozuk dosya")
+                    sureler[ad] = round(sure, 2)
+                    yeni_ses += 1
+                    break
+                except Exception as e:
+                    if os.path.exists(y):
+                        os.remove(y)
+                    if k == HAFIZ_KLASORLERI[-1]:
+                        hatalar.append(f"ses {ad}: {temizle(str(e))[:60]}")
+    yaz_json(os.path.join(SES_DIR, "sureler.json"), dict(sorted(sureler.items())))
+    log(f"Kütüphane: {yeni_video} yeni video, {yeni_ses} yeni tilavet, {len(hatalar)} hata")
+    for h in hatalar[:20]:
+        log(f"  - {h}")
+    return yeni_video, yeni_ses, hatalar
+
+
+def k_kutuphane(args):
+    yv, ys, hatalar = kutuphane_guncelle()
+    d = durum()
+    kut = oku_json(KUTUPHANE, [])
+    hazir = [r for r, _ in video_liste_oku() if (ses_suresi(r) or 999) <= VIDEO_MAKS_SES]
+    tg_yaz(d, f"📚 Video kütüphanesi güncellendi\n• Arka plan videosu: {len(kut)} ({yv} yeni)\n"
+              f"• Tilavet dosyası: {ys} yeni\n• Videoya hazır ayet: {len(hazir)}"
+              + (f"\n⚠️ {len(hatalar)} dosya alınamadı, bir sonraki çalışmada tekrar denenecek." if hatalar else ""))
+
+
+def video_sec(d, tarih, planda, haric=()):
+    ay = ayarlar()
+    meal_kodu = ay.get("meal", "tr.vakfi")
+    liste = [(r, t) for r, t in video_liste_oku() if (ses_suresi(r) or 999) <= VIDEO_MAKS_SES]
+    if not liste:
+        raise RuntimeError("Videoya hazır ayet yok (kütüphane boş)")
+    refs = [r for r, _ in liste]
+    ref = listeden_sec(d, "video", refs, int(ay.get("ayet_tekrar_gun", 90)), planda, tarih, meal_kodu, haric)
+    if not ref:
+        ref = sorted([r for r in refs if r not in haric] or refs,
+                     key=lambda r: son_paylasim(d, ayet_kumesi(r)) or "")[0]
+    return {"tur": "video", "ref": ref, "temalar": dict(liste)[ref]}
+
+
+def arka_sec(d, temalar, haric=()):
+    kut = oku_json(KUTUPHANE, [])
+    kut = [k for k in kut if os.path.exists(os.path.join(ARKA_DIR, k["dosya"]))]
+    if not kut:
+        raise RuntimeError("Arka plan videosu yok (önce 'kutuphane' çalıştırılmalı)")
+    gecmis = d.get("arka_gecmis", {})
+    planli = {g.get("arka") for k, g in d["gunler"].items() if g.get("video") and not g.get("paylasildi")
+              and not g.get("iptal")}
+
+    def puan(k):
+        kisa_eslesme = k["kisa"] in temalar
+        tema_eslesme = len(set(k["temalar"]) & set(temalar))
+        son = gecmis.get(str(k["no"]))
+        taze = not son or (bugun() - dt.date.fromisoformat(son)).days >= ARKA_TEKRAR_GUN
+        return (k["no"] not in haric, k["no"] not in planli, taze, kisa_eslesme, tema_eslesme > 0,
+                -(int(son.replace("-", "")) if son else 0), tema_eslesme)
+
+    return max(kut, key=puan)
+
+
+def video_gonderi_hazirla(d, anahtar, secim, arka_haric=()):
+    ay = ayarlar()
+    meal_kodu = ay.get("meal", "tr.vakfi")
+    os.makedirs(KUYRUK, exist_ok=True)
+    eski = d["gunler"].get(anahtar, {})
+    for a in eski.get("gorseller", []) + [x for x in [eski.get("video")] if x]:
+        if os.path.exists(os.path.join(KUYRUK, a)):
+            os.remove(os.path.join(KUYRUK, a))
+    arka = arka_sec(d, secim.get("temalar", []), haric=tuple(x for x in arka_haric if x))
+    ad = f"{anahtar}-{int(time.time())}.mp4"
+    with tempfile.TemporaryDirectory() as td:
+        ses = os.path.join(td, "ses.mp3")
+        ses_birlestir(secim["ref"], ses)
+        sure = video_uret(secim, os.path.join(ARKA_DIR, arka["dosya"]), ses, os.path.join(KUYRUK, ad))
+    parcalar = parcalar_getir(secim["ref"], meal_kodu)
+    g = {k: v for k, v in secim.items() if k not in ("gorseller", "video", "aciklama", "onay", "iptal")}
+    g.update({"tur": "video", "onay": False, "iptal": False, "paylasildi": False, "gorseller": [], "video": ad,
+              "arka": arka["no"], "arka_ad": arka["kategori"], "sure": round(sure, 1),
+              "aciklama": aciklama_uret({"tur": "video", "ref": secim["ref"]}, parcalar),
+              "hazirlanma": simdi().isoformat(timespec="seconds")})
+    d["gunler"][anahtar] = g
+    log(f"{anahtar}: video hazırlandı — {g['ref']} · arka plan {arka['no']}) {arka['kategori']} · {sure:.1f} sn")
+    return g
+
+
+def http_ham(url, govde, basliklar, zaman=300):
+    req = urllib.request.Request(url, data=govde, headers={"User-Agent": "HerGunBirAyet/2.0", **basliklar})
+    try:
+        with urllib.request.urlopen(req, timeout=zaman) as r:
+            return json.loads(r.read().decode("utf-8") or "{}")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(temizle(f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:500]}")) from None
+
+
+def instagram_reels(yol, aciklama):
+    ig, tok = gizli("IG_ID"), gizli("META_TOKEN")
+    ham = open(yol, "rb").read()
+    r = http(f"{GRAPH}/{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": aciklama,
+                                      "share_to_feed": "true", "access_token": tok})
+    cid = r["id"]
+    adres = r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH.rsplit('/', 1)[-1]}/{cid}"
+    http_ham(adres, ham, {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(ham))})
+    ig_bekle(cid, tok, deneme=100)
+    mid = http(f"{GRAPH}/{ig}/media_publish", {"creation_id": cid, "access_token": tok})["id"]
+    try:
+        bag = http(f"{GRAPH}/{mid}?fields=permalink&access_token={tok}").get("permalink")
+    except Exception:
+        bag = None
+    return mid, bag
+
+
+def facebook_reels(yol, aciklama):
+    sayfa, tok = gizli("FB_PAGE_ID"), gizli("META_TOKEN")
+    ham = open(yol, "rb").read()
+    bas = http(f"{GRAPH}/{sayfa}/video_reels", {"upload_phase": "start", "access_token": tok})
+    vid = bas["video_id"]
+    adres = bas.get("upload_url") or f"https://rupload.facebook.com/video-upload/{GRAPH.rsplit('/', 1)[-1]}/{vid}"
+    http_ham(adres, ham, {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(ham))})
+    http(f"{GRAPH}/{sayfa}/video_reels", {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+                                          "description": aciklama, "access_token": tok})
+    return vid
+
+
 KOMUTLAR = {"hazirla": k_hazirla, "telegram": k_telegram, "paylas": k_paylas, "kuran_indir": k_kuran_indir,
             "test": k_test, "ornek_ses": k_ornek_ses, "video_ornekleri": k_video_ornekleri,
-            "ornek_video": k_ornek_video}
+            "ornek_video": k_ornek_video, "kutuphane": k_kutuphane}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in KOMUTLAR:
