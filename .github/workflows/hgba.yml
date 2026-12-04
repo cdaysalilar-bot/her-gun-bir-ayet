@@ -6,7 +6,9 @@ on:
     - cron: "55 16 * * *"       # her gün 19:55 (TR) — akşam paylaşımı
     - cron: "25 9 * * 1-5"      # hafta içi 12:25 (TR) — öğle Reels videosu
     - cron: "0 18 * * 0"        # pazar 21:00 (TR) — haftalık hazırlık, Telegram'a onaya gönderir
+    - cron: "0 18 * * 5"        # cuma 21:00 (TR) — gelecek haftanın öğle videoları, Telegram'a onaya gönderir
     - cron: "*/15 18-21 * * 0"  # pazar 21:00-00:45 (TR) — onay düğmelerini 15 dakikada bir işle
+    - cron: "*/15 18-21 * * 5"  # cuma 21:00-00:45 (TR) — video onaylarını 15 dakikada bir işle
     - cron: "0 20 * * *"        # her gün 23:00 (TR) — Telegram'dan gönderdiğiniz ayetleri işle
   workflow_dispatch:
     inputs:
@@ -15,7 +17,7 @@ on:
         required: true
         default: "telegram"
         type: choice
-        options: ["telegram", "hazirla", "paylas sabah", "paylas ogle", "paylas aksam", "test", "kuran_indir", "ornek_ses", "video_ornekleri", "ornek_video", "kutuphane", "reels_dene"]
+        options: ["telegram", "hazirla", "hazirla video", "paylas sabah", "paylas ogle", "paylas aksam", "test", "kuran_indir", "ornek_ses", "video_ornekleri", "ornek_video", "kutuphane", "reels_dene"]
 
 permissions:
   contents: write
@@ -42,11 +44,12 @@ jobs:
             "55 16 * * *") K="paylas aksam" ;;
             "25 9 * * 1-5") K="paylas ogle" ;;
             "0 18 * * 0")  K="hazirla" ;;
+            "0 18 * * 5")  K="hazirla video" ;;
             "")            K="$ELLE" ;;
             *)             K="telegram" ;;
           esac
           case "$K" in
-            telegram|hazirla|"paylas sabah"|"paylas ogle"|"paylas aksam"|test|kuran_indir|ornek_ses|video_ornekleri|ornek_video|kutuphane|reels_dene) ;;
+            telegram|hazirla|"hazirla video"|"paylas sabah"|"paylas ogle"|"paylas aksam"|test|kuran_indir|ornek_ses|video_ornekleri|ornek_video|kutuphane|reels_dene) ;;
             *) echo "Geçersiz komut: $K"; exit 1 ;;
           esac
           echo "komut=$K" >> "$GITHUB_OUTPUT"
