@@ -1211,8 +1211,129 @@ def k_video_ornekleri(args):
     log(f"Toplam {len(hazir)}/{len(adaylar)} önizleme gönderildi")
 
 
+# =================================================================== Reels videosu
+HAFIZ_KLASORLERI = ["Hudhaify_128kbps", "Hudhaify_64kbps", "Hudhaify_32kbps"]
+SES_DIR = os.path.join(KOK, "ses")
+VIDEO_DIR = os.path.join(KOK, "video")
+
+
+def sure_olc(yol):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", yol],
+                       capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())
+
+
+def ust_katman_ciz(gonderi, parcalar, cikti):
+    """Videonun üstüne binecek saydam yazı katmanı (1080x1920 PNG)."""
+    ay = ayarlar()
+    font_hazirla()
+    arap_font = os.environ.get("FONT_AMIRI") or os.path.join(FONTLAR, "Amiri-Regular.ttf")
+    tr_font = os.environ.get("FONT_LORA") or os.path.join(FONTLAR, "Lora.ttf")
+    altin, krem = "#e3c47a", "#fbf6ea"
+    cok = len(parcalar) > 1
+    arapca = " ".join(f"{p['arapca']} ({str(p['no']).translate(ARAP_RAKAM)})" if cok else p["arapca"] for p in parcalar)
+    meal = " ".join((f'<sup>{p["no"]}</sup>' if cok else "") + html.escape(p["meal"]) for p in parcalar)
+    arap_blok = (f'<div id="arap">{html.escape(arapca)}</div><div class="ayrac"></div>'
+                 if len(arapca) <= int(ay.get("arapca_maks_karakter", 260)) else '<div id="arap" style="display:none"></div>')
+    sayfa = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{{font-family:Arap;src:url("{_url(arap_font)}")}}
+@font-face{{font-family:Tr;src:url("{_url(tr_font)}")}}
+html,body{{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}}
+body{{color:{krem};position:relative;font-family:Tr,Georgia,serif;text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.5)}}
+.ust{{position:absolute;top:250px;left:0;right:0;text-align:center}}
+.baslik{{color:{altin};font-weight:700;font-size:38px;letter-spacing:12px;padding-left:12px}}
+.ayrac{{margin:30px auto;width:240px;height:2px;background:{altin};position:relative;box-shadow:0 1px 6px rgba(0,0,0,.6)}}
+.ayrac.kucuk{{width:180px;margin:26px auto 0}}
+.ayrac::after{{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;background:{altin};transform:translate(-50%,-50%) rotate(45deg)}}
+#govde{{position:absolute;left:100px;right:100px;top:400px;bottom:520px;display:flex;flex-direction:column;justify-content:center;text-align:center}}
+#arap{{font-family:Arap,serif;direction:rtl;font-size:62px;line-height:1.8}}
+#meal{{font-family:Tr,Georgia,serif;font-weight:600;font-size:66px;line-height:1.4}}
+#meal sup{{color:{altin};font-size:.5em;font-weight:700;margin:0 .15em}}
+.alt{{position:absolute;bottom:420px;left:0;right:0;text-align:center;color:{altin};font-weight:700;font-size:38px}}
+.hesap{{position:absolute;bottom:365px;left:0;right:0;text-align:center;font-size:28px}}
+</style></head><body>
+<div class="ust"><div class="baslik">{html.escape(ay.get("baslik", "HER GÜN BİR AYET"))}</div><div class="ayrac kucuk"></div></div>
+<div id="govde">{arap_blok}<div id="meal">“{meal}”</div></div>
+<div class="alt">{html.escape(ref_etiket(gonderi["ref"]))}</div><div class="hesap">{html.escape(ay.get('hesap_adi', ''))}</div>
+<script>
+function sigdir(){{var g=document.getElementById('govde'),a=document.getElementById('arap'),m=document.getElementById('meal');
+ var var_a=a.style.display!=='none',A=62,M=66;
+ function sig(){{return a.scrollHeight+m.scrollHeight+(var_a?90:0)<=g.clientHeight}}
+ function uy(){{a.style.fontSize=A+'px';m.style.fontSize=M+'px'}}
+ uy();while(!sig()&&A>46){{A-=2;uy()}}while(!sig()&&M>36){{M-=2;uy()}}while(!sig()&&A>34){{A-=2;uy()}}}}
+document.fonts.ready.then(sigdir);sigdir();
+</script></body></html>"""
+    with tempfile.TemporaryDirectory() as td:
+        h, png = os.path.join(td, "k.html"), os.path.join(td, "k.png")
+        open(h, "w", encoding="utf-8").write(sayfa)
+        komut = [tarayici_yolu(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                 "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--mute-audio",
+                 "--default-background-color=00000000", "--force-device-scale-factor=1",
+                 "--window-size=1080,1920", "--virtual-time-budget=8000", "--allow-file-access-from-files",
+                 f"--user-data-dir={os.path.join(td, 'profil')}", f"--screenshot={png}", _url(h)]
+        for _ in range(4):
+            if os.path.exists(png):
+                os.remove(png)
+            subprocess.run(komut, capture_output=True, timeout=120)
+            if os.path.exists(png):
+                from PIL import Image
+                img = Image.open(png).convert("RGBA").crop((0, 0, 1080, 1920))
+                if img.getpixel((5, 5))[3] < 10:  # arka plan gerçekten saydam mı
+                    img.save(cikti)
+                    return
+        raise RuntimeError("Yazı katmanı çizilemedi")
+
+
+def video_uret(gonderi, video_yolu, ses_yolu, cikti):
+    """Arka plan videosu + koyu yeşil perde + yazı katmanı + tilavet → 1080x1920 Reels."""
+    ay = ayarlar()
+    parcalar = parcalar_getir(gonderi["ref"], ay.get("meal", "tr.vakfi"))
+    with tempfile.TemporaryDirectory() as td:
+        katman = os.path.join(td, "katman.png")
+        ust_katman_ciz(gonderi, parcalar, katman)
+        ses_sure = sure_olc(ses_yolu)
+        bas, son = 0.8, 1.6
+        toplam = min(ses_sure + bas + son, 90)
+        filtre = (f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,"
+                  f"eq=saturation=0.85[bg];"
+                  f"color=c=0x0a2a20@0.50:s=1080x1920:r=30[perde];"
+                  f"[bg][perde]overlay=shortest=1[b2];"
+                  f"[1:v]format=rgba,fade=t=in:st=0.2:d=0.9:alpha=1[yazi];"
+                  f"[b2][yazi]overlay=0:0,fade=t=in:st=0:d=0.6,fade=t=out:st={toplam - 0.9:.2f}:d=0.9,format=yuv420p[v];"
+                  f"[2:a]adelay={int(bas * 1000)}|{int(bas * 1000)},apad,afade=t=out:st={toplam - 0.9:.2f}:d=0.9[a]")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", video_yolu,
+                        "-loop", "1", "-i", katman, "-i", ses_yolu, "-filter_complex", filtre,
+                        "-map", "[v]", "-map", "[a]", "-t", f"{toplam:.2f}", "-c:v", "libx264", "-preset", "medium",
+                        "-crf", "21", "-profile:v", "high", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
+                        "-movflags", "+faststart", cikti], check=True)
+    return toplam
+
+
+def k_ornek_video(args):
+    """Örnek Reels: python hgba.py ornek_video [ref] [video_no]"""
+    d = durum()
+    chat = d["tg"].get("chat_id")
+    ref = args[0] if args else "94:5-6"
+    no = int(args[1]) if len(args) > 1 else 9
+    aday = next(a for a in oku_json(os.path.join(VIDEO_DIR, "adaylar.json"), []) if a["no"] == no)
+    gecici = tempfile.mkdtemp()
+    ses = os.path.join(gecici, "ses.mp3")
+    if not tilavet_indir(HAFIZ_KLASORLERI, ref, ses):
+        raise RuntimeError("Tilavet indirilemedi")
+    vid = os.path.join(gecici, "arka.mp4")
+    open(vid, "wb").write(ham_indir(aday["hd"], zaman=300))
+    cikti = os.path.join(gecici, "reels.mp4")
+    sure = video_uret({"tur": "ayet", "ref": ref}, vid, ses, cikti)
+    log(f"Örnek video hazır: {sure:.1f} sn, {os.path.getsize(cikti) // 1024} KB")
+    if chat:
+        tg("sendVideo", chat_id=chat, width=1080, height=1920, duration=int(sure), supports_streaming=True,
+           caption=f"🎬 Örnek Reels — {ref_etiket(ref)}\nArka plan: {aday['no']}) {aday['kategori']} · Tilavet: Ali el-Huzeyfi",
+           dosyalar={"video": ("reels.mp4", open(cikti, "rb").read(), "video/mp4")})
+
+
 KOMUTLAR = {"hazirla": k_hazirla, "telegram": k_telegram, "paylas": k_paylas, "kuran_indir": k_kuran_indir,
-            "test": k_test, "ornek_ses": k_ornek_ses, "video_ornekleri": k_video_ornekleri}
+            "test": k_test, "ornek_ses": k_ornek_ses, "video_ornekleri": k_video_ornekleri,
+            "ornek_video": k_ornek_video}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in KOMUTLAR:
