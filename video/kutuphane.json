@@ -1,0 +1,294 @@
+[
+ {
+  "no": 4,
+  "kategori": "Bulutlar",
+  "kisa": "bulut",
+  "temalar": [
+   "tefekkur",
+   "rahmet",
+   "huzur",
+   "dua"
+  ],
+  "dosya": "4.mp4",
+  "sure": 13.7
+ },
+ {
+  "no": 9,
+  "kategori": "Gün doğumu",
+  "kisa": "gundogumu",
+  "temalar": [
+   "umut",
+   "sukur",
+   "tovbe",
+   "dua"
+  ],
+  "dosya": "9.mp4",
+  "sure": 25.0
+ },
+ {
+  "no": 10,
+  "kategori": "Gün doğumu",
+  "kisa": "gundogumu",
+  "temalar": [
+   "umut",
+   "sukur",
+   "tovbe",
+   "dua"
+  ],
+  "dosya": "10.mp4",
+  "sure": 23.4
+ },
+ {
+  "no": 12,
+  "kategori": "Gün doğumu",
+  "kisa": "gundogumu",
+  "temalar": [
+   "umut",
+   "sukur",
+   "tovbe",
+   "dua"
+  ],
+  "dosya": "12.mp4",
+  "sure": 25.0
+ },
+ {
+  "no": 13,
+  "kategori": "Deniz",
+  "kisa": "deniz",
+  "temalar": [
+   "kudret",
+   "tefekkur",
+   "ahiret"
+  ],
+  "dosya": "13.mp4",
+  "sure": 16.0
+ },
+ {
+  "no": 16,
+  "kategori": "Deniz",
+  "kisa": "deniz",
+  "temalar": [
+   "kudret",
+   "tefekkur",
+   "ahiret"
+  ],
+  "dosya": "16.mp4",
+  "sure": 9.0
+ },
+ {
+  "no": 19,
+  "kategori": "Yağmur",
+  "kisa": "yagmur",
+  "temalar": [
+   "rahmet",
+   "tovbe",
+   "rizik"
+  ],
+  "dosya": "19.mp4",
+  "sure": 13.7
+ },
+ {
+  "no": 21,
+  "kategori": "Yağmur",
+  "kisa": "yagmur",
+  "temalar": [
+   "rahmet",
+   "tovbe",
+   "rizik"
+  ],
+  "dosya": "21.mp4",
+  "sure": 8.0
+ },
+ {
+  "no": 24,
+  "kategori": "Orman",
+  "kisa": "orman",
+  "temalar": [
+   "huzur",
+   "sukur",
+   "tefekkur"
+  ],
+  "dosya": "24.mp4",
+  "sure": 25.0
+ },
+ {
+  "no": 26,
+  "kategori": "Orman",
+  "kisa": "orman",
+  "temalar": [
+   "huzur",
+   "sukur",
+   "tefekkur"
+  ],
+  "dosya": "26.mp4",
+  "sure": 8.4
+ },
+ {
+  "no": 30,
+  "kategori": "Çöl",
+  "kisa": "col",
+  "temalar": [
+   "sabir",
+   "tevekkul",
+   "ahiret"
+  ],
+  "dosya": "30.mp4",
+  "sure": 9.9
+ },
+ {
+  "no": 32,
+  "kategori": "Yıldızlar",
+  "kisa": "yildiz",
+  "temalar": [
+   "tefekkur",
+   "kudret",
+   "ahiret",
+   "dua"
+  ],
+  "dosya": "32.mp4",
+  "sure": 19.7
+ },
+ {
+  "no": 33,
+  "kategori": "Yıldızlar",
+  "kisa": "yildiz",
+  "temalar": [
+   "tefekkur",
+   "kudret",
+   "ahiret",
+   "dua"
+  ],
+  "dosya": "33.mp4",
+  "sure": 25.0
+ },
+ {
+  "no": 34,
+  "kategori": "Su/Şelale",
+  "kisa": "selale",
+  "temalar": [
+   "rahmet",
+   "huzur",
+   "rizik"
+  ],
+  "dosya": "34.mp4",
+  "sure": 25.0
+ },
+ {
+  "no": 40,
+  "kategori": "Sisli dağ",
+  "kisa": "dag",
+  "temalar": [
+   "sabir",
+   "tevekkul",
+   "huzur",
+   "kudret",
+   "dua"
+  ],
+  "dosya": "40.mp4",
+  "sure": 12.6
+ },
+ {
+  "no": 41,
+  "kategori": "Sisli dağ",
+  "kisa": "dag",
+  "temalar": [
+   "sabir",
+   "tevekkul",
+   "huzur",
+   "kudret",
+   "dua"
+  ],
+  "dosya": "41.mp4",
+  "sure": 11.9
+ },
+ {
+  "no": 43,
+  "kategori": "Sisli dağ",
+  "kisa": "dag",
+  "temalar": [
+   "sabir",
+   "tevekkul",
+   "huzur",
+   "kudret",
+   "dua"
+  ],
+  "dosya": "43.mp4",
+  "sure": 12.7
+ },
+ {
+  "no": 44,
+  "kategori": "Sisli dağ",
+  "kisa": "dag",
+  "temalar": [
+   "sabir",
+   "tevekkul",
+   "huzur",
+   "kudret",
+   "dua"
+  ],
+  "dosya": "44.mp4",
+  "sure": 13.2
+ },
+ {
+  "no": 45,
+  "kategori": "Sisli dağ",
+  "kisa": "dag",
+  "temalar": [
+   "sabir",
+   "tevekkul",
+   "huzur",
+   "kudret",
+   "dua"
+  ],
+  "dosya": "45.mp4",
+  "sure": 8.3
+ },
+ {
+  "no": 46,
+  "kategori": "Başak tarlası",
+  "kisa": "basak",
+  "temalar": [
+   "rizik",
+   "infak",
+   "sukur"
+  ],
+  "dosya": "46.mp4",
+  "sure": 10.9
+ },
+ {
+  "no": 47,
+  "kategori": "Başak tarlası",
+  "kisa": "basak",
+  "temalar": [
+   "rizik",
+   "infak",
+   "sukur"
+  ],
+  "dosya": "47.mp4",
+  "sure": 11.6
+ },
+ {
+  "no": 48,
+  "kategori": "Başak tarlası",
+  "kisa": "basak",
+  "temalar": [
+   "rizik",
+   "infak",
+   "sukur"
+  ],
+  "dosya": "48.mp4",
+  "sure": 9.4
+ },
+ {
+  "no": 49,
+  "kategori": "Başak tarlası",
+  "kisa": "basak",
+  "temalar": [
+   "rizik",
+   "infak",
+   "sukur"
+  ],
+  "dosya": "49.mp4",
+  "sure": 24.1
+ }
+]
