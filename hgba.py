@@ -881,8 +881,15 @@ def k_telegram(args=None, d=None):
         log(f"Telegram okunamadı: {e}")
         return d
     kod = str(ayarlar().get("telegram_kurulum_kodu", "")).strip()
+    # aynı düğmeye art arda basıldıysa yalnızca sonuncusunu işle (bekleme sırasında tekrar tekrar basılabiliyor)
+    son_basis = {}
+    for u in guncel:
+        if "callback_query" in u:
+            son_basis[u["callback_query"].get("data")] = u["update_id"]
     for u in guncel:
         d["tg"]["offset"] = u["update_id"] + 1
+        if "callback_query" in u and son_basis.get(u["callback_query"].get("data")) != u["update_id"]:
+            continue
         mesaj = u.get("message") or (u.get("callback_query") or {}).get("message") or {}
         kimden = (u.get("message") or u.get("callback_query") or {}).get("from", {}).get("id")
         sohbet = mesaj.get("chat", {}).get("id")
@@ -950,7 +957,7 @@ def k_hazirla(args=None):
                   else f"📅 Gelecek haftanın {len(yeni)} paylaşımı hazır.")
         tg_yaz(d, f"{baslik} Her birini aşağıdan onaylayın, değiştirin ya da atlayın.\n\nOnaylarınız her 15 "
                   f"dakikada bir işlenir (gece 01:00'e kadar), sonrasında her paylaşımdan hemen önce ve her akşam "
-                  f"23:00'te.",
+                  f"23:00'te. Düğmelere bir kez basmanız yeterli; kart işlendiğinde kendiliğinden güncellenir.",
                reply_markup={"inline_keyboard": [[{"text": "✔ Tümünü onayla", "callback_data": "t|hepsi"}]]})
         for a in yeni:
             tg_kart_gonder(d, a)
