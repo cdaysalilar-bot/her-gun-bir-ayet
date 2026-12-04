@@ -924,12 +924,14 @@ def k_hazirla(args=None):
     except Exception as e:
         log(f"Kütüphane güncellenemedi: {e}")
     ay = ayarlar()
-    gun_sayisi = int(ay.get("hafta_gun_sayisi", 7))
+    video_modu = bool(args) and args[0] == "video"  # cuma akşamı: gelecek haftanın öğle videoları
+    gun_sayisi = 7 if video_modu else int(ay.get("hafta_gun_sayisi", 7))
+    vakitler = ["ogle"] if video_modu else [v for v in VAKITLER if v != "ogle"]
     yeni = []
     saatler = ay.get("paylasim_saatleri", {})
     for i in range(0, gun_sayisi + 1):
         tarih = bugun() + dt.timedelta(days=i)
-        for vakit in VAKITLER:
+        for vakit in vakitler:
             anahtar = f"{tarih.isoformat()}-{vakit}"
             if anahtar in d["gunler"] or not vakit_var_mi(tarih, vakit):
                 continue
@@ -944,9 +946,11 @@ def k_hazirla(args=None):
     yaz_json(DURUM, d)
     log(f"Hazırlık bitti: {len(yeni)} yeni paylaşım")
     if d["tg"].get("chat_id") and yeni:
-        tg_yaz(d, f"📅 Gelecek haftanın {len(yeni)} paylaşımı hazır. Her birini aşağıdan onaylayın, değiştirin ya "
-                  f"da atlayın.\n\nOnaylarınız her 15 dakikada bir işlenir (pazar gecesi 01:00'e kadar), sonrasında "
-                  f"her paylaşımdan hemen önce ve her akşam 23:00'te.",
+        baslik = (f"🎬 Gelecek haftanın {len(yeni)} öğle videosu hazır." if video_modu
+                  else f"📅 Gelecek haftanın {len(yeni)} paylaşımı hazır.")
+        tg_yaz(d, f"{baslik} Her birini aşağıdan onaylayın, değiştirin ya da atlayın.\n\nOnaylarınız her 15 "
+                  f"dakikada bir işlenir (gece 01:00'e kadar), sonrasında her paylaşımdan hemen önce ve her akşam "
+                  f"23:00'te.",
                reply_markup={"inline_keyboard": [[{"text": "✔ Tümünü onayla", "callback_data": "t|hepsi"}]]})
         for a in yeni:
             tg_kart_gonder(d, a)
