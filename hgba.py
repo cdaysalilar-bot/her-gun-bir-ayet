@@ -1097,8 +1097,80 @@ def k_test(args):
         raise SystemExit(1)
 
 
+# =================================================================== video: hafız dinletisi
+HAFIZLAR = [  # (görünen ad, everyayah klasör adayları)
+    ("Ali el-Huzeyfi", ["Hudhaify_128kbps", "Hudhaify_64kbps", "Hudhaify_32kbps"]),
+    ("Muhammed Eyyub", ["Muhammad_Ayyoub_128kbps", "Muhammad_Ayyoub_64kbps", "Muhammad_Ayyoub_32kbps"]),
+    ("İbrahim el-Ahdar", ["Ibrahim_Akhdar_32kbps", "Ibrahim_Akhdar_64kbps"]),
+    ("Mişari Raşid el-Afasi", ["Alafasy_128kbps", "Alafasy_64kbps"]),
+    ("Abdulbasit Abdussamed (murattal)", ["Abdul_Basit_Murattal_192kbps", "Abdul_Basit_Murattal_64kbps"]),
+    ("Muhammed Sıddık el-Minşavi (murattal)", ["Minshawy_Murattal_128kbps"]),
+    ("Mahmud Halil el-Husari", ["Husary_128kbps", "Husary_64kbps"]),
+    ("Abdurrahman es-Sudeys", ["Abdurrahmaan_As-Sudais_192kbps", "Abdurrahmaan_As-Sudais_64kbps"]),
+    ("Mahir el-Muaykıli", ["MaherAlMuaiqly128kbps", "Maher_AlMuaiqly_64kbps"]),
+]
+
+
+def ham_indir(url, zaman=60):
+    req = urllib.request.Request(url, headers={"User-Agent": "HerGunBirAyet/2.0"})
+    with urllib.request.urlopen(req, timeout=zaman) as r:
+        return r.read()
+
+
+def tilavet_indir(klasorler, ref, hedef):
+    """ref ('94:5-6') ayetlerini tek mp3'te birleştirir; başarılı klasör adını döndürür."""
+    import subprocess, tempfile
+    s, a1, a2 = ref_coz(ref)
+    parcalar = [f"{s:03d}{a:03d}.mp3" for a in range(a1, a2 + 1)]
+    for k in klasorler:
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                yollar = []
+                for p in parcalar:
+                    veri = ham_indir(f"https://everyayah.com/data/{k}/{p}")
+                    if len(veri) < 2000:
+                        raise RuntimeError("boş dosya")
+                    y = os.path.join(td, p)
+                    open(y, "wb").write(veri)
+                    yollar.append(y)
+                liste = os.path.join(td, "liste.txt")
+                open(liste, "w").write("".join(f"file '{y}'\n" for y in yollar))
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", liste,
+                                "-ac", "2", "-ar", "44100", "-b:a", "128k", hedef], check=True)
+            return k
+        except Exception as e:
+            log(f"{k}: alınamadı ({temizle(str(e))[:80]})")
+    return None
+
+
+def k_ornek_ses(args):
+    d = durum()
+    ref = args[0] if args else "94:5-6"
+    chat = d["tg"].get("chat_id")
+    if not chat:
+        log("Telegram bağlı değil")
+        return
+    tg_yaz(d, f"🎧 Hafız dinletisi — {ref_etiket(ref)}\nKayıtları dinleyip beğendiğinizin numarasını not edin.")
+    import tempfile
+    gecici = tempfile.mkdtemp()
+    n = 0
+    for ad, klasorler in HAFIZLAR:
+        hedef = os.path.join(gecici, f"ornek{n + 1}.mp3")
+        k = tilavet_indir(klasorler, ref, hedef)
+        if not k:
+            continue
+        n += 1
+        try:
+            tg("sendAudio", chat_id=chat, title=f"{n}) {ad}", performer="Her Gün Bir Ayet",
+               caption=f"{n}) {ad}", dosyalar={"audio": (f"ornek{n}.mp3", open(hedef, "rb").read(), "audio/mpeg")})
+            log(f"{n}) {ad} [{k}] gönderildi")
+        except Exception as e:
+            log(f"{ad}: Telegram'a gönderilemedi ({e})")
+    log(f"Toplam {n} dinleti gönderildi")
+
+
 KOMUTLAR = {"hazirla": k_hazirla, "telegram": k_telegram, "paylas": k_paylas, "kuran_indir": k_kuran_indir,
-            "test": k_test}
+            "test": k_test, "ornek_ses": k_ornek_ses}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in KOMUTLAR:
