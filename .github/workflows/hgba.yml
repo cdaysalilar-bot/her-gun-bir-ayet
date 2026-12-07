@@ -55,9 +55,14 @@ jobs:
           echo "komut=$K" >> "$GITHUB_OUTPUT"
 
       - name: Gerekli paket
+        env:
+          KOMUT: ${{ steps.k.outputs.komut }}
         run: |
           pip install --quiet --disable-pip-version-check pillow
-          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          case "$KOMUT" in
+            "paylas sabah"|"paylas aksam") exit 0 ;;   # görsel paylaşımında ffmpeg gerekmez
+          esac
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
 
       - name: Çalıştır
         env:
