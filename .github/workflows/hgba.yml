@@ -17,7 +17,7 @@ on:
         required: true
         default: "telegram"
         type: choice
-        options: ["telegram", "hazirla", "hazirla video", "paylas sabah", "paylas ogle", "paylas aksam", "test", "kuran_indir", "ornek_ses", "video_ornekleri", "ornek_video", "kutuphane", "reels_dene"]
+        options: ["telegram", "hazirla", "hazirla video", "paylas sabah", "paylas ogle", "paylas aksam", "test", "kuran_indir", "ornek_ses", "video_ornekleri", "ornek_video", "kutuphane", "reels_dene", "videolari_yenile"]
 
 permissions:
   contents: write
@@ -49,7 +49,7 @@ jobs:
             *)             K="telegram" ;;
           esac
           case "$K" in
-            telegram|hazirla|"hazirla video"|"paylas sabah"|"paylas ogle"|"paylas aksam"|test|kuran_indir|ornek_ses|video_ornekleri|ornek_video|kutuphane|reels_dene) ;;
+            telegram|hazirla|"hazirla video"|"paylas sabah"|"paylas ogle"|"paylas aksam"|test|kuran_indir|ornek_ses|video_ornekleri|ornek_video|kutuphane|reels_dene|videolari_yenile) ;;
             *) echo "Geçersiz komut: $K"; exit 1 ;;
           esac
           echo "komut=$K" >> "$GITHUB_OUTPUT"
