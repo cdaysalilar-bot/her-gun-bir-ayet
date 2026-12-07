@@ -1355,8 +1355,8 @@ def video_uret(gonderi, video_yolu, ses_yolu, cikti):
                   f"eq=saturation=0.85[bg];"
                   f"color=c=0x0a2a20@0.50:s=1080x1920:r=30[perde];"
                   f"[bg][perde]overlay=shortest=1[b2];"
-                  f"[1:v]format=rgba,fade=t=in:st=0.2:d=0.9:alpha=1[yazi];"
-                  f"[b2][yazi]overlay=0:0,fade=t=in:st=0:d=0.6,fade=t=out:st={toplam - 0.9:.2f}:d=0.9,format=yuv420p[v];"
+                  f"[1:v]format=rgba,fade=t=in:st=0:d=0.4:alpha=1[yazi];"
+                  f"[b2][yazi]overlay=0:0,fade=t=out:st={toplam - 0.9:.2f}:d=0.9,format=yuv420p[v];"
                   f"[2:a]adelay={int(bas * 1000)}|{int(bas * 1000)},apad,afade=t=out:st={toplam - 0.9:.2f}:d=0.9[a]")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", video_yolu,
                         "-loop", "1", "-i", katman, "-i", ses_yolu, "-filter_complex", filtre,
@@ -1606,7 +1606,7 @@ def instagram_reels(yol, aciklama):
     ig, tok = gizli("IG_ID"), gizli("META_TOKEN")
     ham = open(yol, "rb").read()
     r = http(f"{GRAPH}/{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": aciklama,
-                                      "share_to_feed": "true", "access_token": tok})
+                                      "share_to_feed": "true", "thumb_offset": "1500", "access_token": tok})
     cid = r["id"]
     adres = r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH.rsplit('/', 1)[-1]}/{cid}"
     http_ham(adres, ham, {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(ham))})
@@ -1766,10 +1766,35 @@ def k_reels_dene(args):
         raise SystemExit(1)
 
 
+def k_videolari_yenile(args):
+    """Henüz paylaşılmamış öğle videolarını aynı ayet ve arka planla yeniden üretir (onay durumu korunur)."""
+    d = durum()
+    sayi = 0
+    for anahtar, g in sorted(d["gunler"].items()):
+        if not g.get("video") or g.get("paylasildi") or anahtar[:10] < bugun().isoformat():
+            continue
+        arka = next((k for k in oku_json(KUTUPHANE, []) if k["no"] == g.get("arka")), None)
+        if not arka:
+            continue
+        eski = os.path.join(KUYRUK, g["video"])
+        ad = f"{anahtar}-{int(time.time())}.mp4"
+        with tempfile.TemporaryDirectory() as td:
+            ses = os.path.join(td, "ses.mp3")
+            ses_birlestir(g["ref"], ses)
+            g["sure"] = round(video_uret(g, os.path.join(ARKA_DIR, arka["dosya"]), ses, os.path.join(KUYRUK, ad)), 1)
+        if os.path.exists(eski):
+            os.remove(eski)
+        g["video"] = ad
+        yaz_json(DURUM, d)
+        sayi += 1
+        log(f"{anahtar}: video yenilendi ({g['ref']} · {arka['kategori']})")
+    log(f"Toplam {sayi} video yenilendi")
+
+
 KOMUTLAR = {"hazirla": k_hazirla, "telegram": k_telegram, "paylas": k_paylas, "kuran_indir": k_kuran_indir,
             "test": k_test, "ornek_ses": k_ornek_ses, "video_ornekleri": k_video_ornekleri,
             "ornek_video": k_ornek_video, "kutuphane": k_kutuphane,
-            "reels_dene": k_reels_dene}
+            "reels_dene": k_reels_dene, "videolari_yenile": k_videolari_yenile}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in KOMUTLAR:
