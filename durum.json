@@ -297,14 +297,24 @@
    ],
    "onay": true,
    "iptal": false,
-   "paylasildi": false,
+   "paylasildi": true,
    "gorseller": [],
    "video": "2026-12-07-ogle-1796406318.mp4",
    "arka": 9,
    "arka_ad": "Gün doğumu",
    "sure": 16.8,
    "aciklama": "“(3) Rabbin seni bırakmadı ve sana darılmadı. (4) Gerçekten senin için ahiret dünyadan daha hayırlıdır. (5) Pek yakında Rabbin sana verecek de hoşnut olacaksın.”\n\n📖 Duhâ Suresi, 3-5. Ayetler\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
-   "hazirlanma": "2026-12-04T20:45:55+03:00"
+   "hazirlanma": "2026-12-04T20:45:55+03:00",
+   "instagram_id": "17893262007622819",
+   "instagram_link": "https://www.instagram.com/reel/DgpPY2gs2MH/",
+   "facebook_id": "2082586915733559",
+   "zaman": "2026-12-07T13:43:15+03:00",
+   "hikaye_ig": [
+    "18135853795880298"
+   ],
+   "hikaye_fb": [
+    "1220047183682690"
+   ]
   },
   "2026-12-08-ogle": {
    "tur": "video",
@@ -548,7 +558,10 @@
   "3:92": "2026-12-06",
   "3:133": "2026-12-06",
   "3:134": "2026-12-06",
-  "3:159": "2026-12-07"
+  "3:159": "2026-12-07",
+  "93:3": "2026-12-07",
+  "93:4": "2026-12-07",
+  "93:5": "2026-12-07"
  },
  "benim": [],
  "imlec": {
@@ -730,5 +743,8 @@
   "offset": 611882866,
   "chat_id": 6596762004,
   "kullanici": 6596762004
+ },
+ "arka_gecmis": {
+  "9": "2026-12-07"
  }
 }
