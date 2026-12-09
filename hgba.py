@@ -880,6 +880,15 @@ def k_telegram(args=None, d=None):
     except Exception as e:
         log(f"Telegram okunamadı: {e}")
         return d
+    log(f"Telegram: {len(guncel)} yeni güncelleme (offset {d['tg'].get('offset', 0)})")
+    if not guncel:
+        try:
+            w = tg("getWebhookInfo")
+            if w.get("url") or w.get("pending_update_count"):
+                log(f"Telegram webhook: url={'VAR' if w.get('url') else 'yok'} "
+                    f"bekleyen={w.get('pending_update_count')} hata={w.get('last_error_message')}")
+        except Exception as e:
+            log(f"Webhook bilgisi alınamadı: {e}")
     kod = str(ayarlar().get("telegram_kurulum_kodu", "")).strip()
     # aynı düğmeye art arda basıldıysa yalnızca sonuncusunu işle (bekleme sırasında tekrar tekrar basılabiliyor)
     son_basis = {}
