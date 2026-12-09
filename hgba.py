@@ -874,25 +874,20 @@ def tg_dugme_isle(d, sorgu):
 def k_telegram(args=None, d=None):
     kaydet = d is None
     d = d or durum()
+    # Offset göndermeden okunur: Telegram güncelleme numaralarını zaman zaman sıfırlar/atlar ve kayıtlı offset
+    # yeni numaralardan büyük kalırsa, offset'li her okuma yeni düğme basışlarını okunmadan siler.
     try:
-        guncel = tg("getUpdates", offset=d["tg"].get("offset", 0), timeout=0,
-                    allowed_updates=["message", "callback_query"])
+        tum = tg("getUpdates", timeout=0, limit=100, allowed_updates=["message", "callback_query"])
     except Exception as e:
         log(f"Telegram okunamadı: {e}")
         return d
-    log(f"Telegram: {len(guncel)} yeni güncelleme (offset {d['tg'].get('offset', 0)})")
-    if not guncel:
-        # Telegram güncelleme numaralarını bazen yeniden başlatır; kayıtlı offset yeni numaralardan büyük kalırsa
-        # hiçbir düğme basışı görünmez. Kuyruktaki son güncellemelere bakıp gerekirse offset'i düzelt.
-        try:
-            son = tg("getUpdates", offset=-100, limit=100, timeout=0, allowed_updates=["message", "callback_query"])
-            eski = [u for u in son if u["update_id"] < d["tg"].get("offset", 0)]
-            if eski:
-                log(f"Telegram offset düzeltildi: {d['tg'].get('offset')} -> {eski[0]['update_id']} "
-                    f"({len(eski)} bekleyen güncelleme işlenecek)")
-                guncel = eski
-        except Exception as e:
-            log(f"Telegram kuyruğu okunamadı: {e}")
+    eski_offset = int(d["tg"].get("offset", 0) or 0)
+    # bir önceki çalışmada işlenmiş ama henüz Telegram'a onaylanmamış olanları atla
+    guncel = [u for u in tum if not (eski_offset - 500 <= u["update_id"] < eski_offset)]
+    log(f"Telegram: {len(tum)} bekleyen, {len(guncel)} yeni güncelleme"
+        + (f" (numaralar {tum[0]['update_id']}..{tum[-1]['update_id']}, kayıtlı {eski_offset})" if tum else ""))
+    if tum:
+        d["tg"]["offset"] = tum[-1]["update_id"] + 1
     kod = str(ayarlar().get("telegram_kurulum_kodu", "")).strip()
     # aynı düğmeye art arda basıldıysa yalnızca sonuncusunu işle (bekleme sırasında tekrar tekrar basılabiliyor)
     son_basis = {}
@@ -923,6 +918,13 @@ def k_telegram(args=None, d=None):
         except Exception as e:
             log(f"Telegram güncellemesi işlenemedi: {e}")
             tg_yaz(d, f"⚠️ Bir hata oluştu: {temizle(str(e))[:300]}")
+    if tum:
+        d["tg"]["offset"] = tum[-1]["update_id"] + 1
+        try:  # işlenenleri Telegram'a "okundu" bildir
+            tg("getUpdates", offset=d["tg"]["offset"], limit=1, timeout=0,
+               allowed_updates=["message", "callback_query"])
+        except Exception as e:
+            log(f"Telegram onay bildirimi gönderilemedi: {e}")
     if kaydet:
         yaz_json(DURUM, d)
     return d
