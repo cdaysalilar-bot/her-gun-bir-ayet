@@ -363,14 +363,24 @@
    ],
    "onay": true,
    "iptal": false,
-   "paylasildi": false,
+   "paylasildi": true,
    "gorseller": [],
    "video": "2026-12-09-ogle-1796658659.mp4",
    "arka": 40,
    "arka_ad": "Sisli dağ",
    "sure": 10.7,
    "aciklama": "“(7) Boş kaldın mı hemen (başka) işe koyul, (8) Yalnız Rabbine yönel.”\n\n📖 İnşirâh Suresi, 7-8. Ayetler\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
-   "hazirlanma": "2026-12-04T20:47:06+03:00"
+   "hazirlanma": "2026-12-04T20:47:06+03:00",
+   "instagram_id": "18222665845359694",
+   "instagram_link": "https://www.instagram.com/reel/DgucAPyz7o-/",
+   "facebook_id": "2091971488426707",
+   "zaman": "2026-12-09T14:09:44+03:00",
+   "hikaye_ig": [
+    "18138348631669118"
+   ],
+   "hikaye_fb": [
+    "1891396975209508"
+   ]
   },
   "2026-12-10-ogle": {
    "tur": "video",
@@ -585,7 +595,9 @@
   "3:185": "2026-12-07",
   "93:6": "2026-12-08",
   "93:8": "2026-12-08",
-  "93:7": "2026-12-08"
+  "93:7": "2026-12-08",
+  "94:8": "2026-12-09",
+  "94:7": "2026-12-09"
  },
  "benim": [],
  "imlec": {
@@ -770,6 +782,7 @@
  },
  "arka_gecmis": {
   "9": "2026-12-07",
-  "10": "2026-12-08"
+  "10": "2026-12-08",
+  "40": "2026-12-09"
  }
 }
