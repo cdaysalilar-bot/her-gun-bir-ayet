@@ -882,13 +882,17 @@ def k_telegram(args=None, d=None):
         return d
     log(f"Telegram: {len(guncel)} yeni güncelleme (offset {d['tg'].get('offset', 0)})")
     if not guncel:
+        # Telegram güncelleme numaralarını bazen yeniden başlatır; kayıtlı offset yeni numaralardan büyük kalırsa
+        # hiçbir düğme basışı görünmez. Kuyruktaki son güncellemelere bakıp gerekirse offset'i düzelt.
         try:
-            w = tg("getWebhookInfo")
-            if w.get("url") or w.get("pending_update_count"):
-                log(f"Telegram webhook: url={'VAR' if w.get('url') else 'yok'} "
-                    f"bekleyen={w.get('pending_update_count')} hata={w.get('last_error_message')}")
+            son = tg("getUpdates", offset=-100, limit=100, timeout=0, allowed_updates=["message", "callback_query"])
+            eski = [u for u in son if u["update_id"] < d["tg"].get("offset", 0)]
+            if eski:
+                log(f"Telegram offset düzeltildi: {d['tg'].get('offset')} -> {eski[0]['update_id']} "
+                    f"({len(eski)} bekleyen güncelleme işlenecek)")
+                guncel = eski
         except Exception as e:
-            log(f"Webhook bilgisi alınamadı: {e}")
+            log(f"Telegram kuyruğu okunamadı: {e}")
     kod = str(ayarlar().get("telegram_kurulum_kodu", "")).strip()
     # aynı düğmeye art arda basıldıysa yalnızca sonuncusunu işle (bekleme sırasında tekrar tekrar basılabiliyor)
     son_basis = {}
