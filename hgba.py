@@ -968,15 +968,17 @@ def k_hazirla(args=None):
     yaz_json(DURUM, d)
     log(f"Hazırlık bitti: {len(yeni)} yeni paylaşım")
     if d["tg"].get("chat_id") and yeni:
-        baslik = (f"🎬 Gelecek haftanın {len(yeni)} öğle videosu hazır." if video_modu
-                  else f"📅 Gelecek haftanın {len(yeni)} paylaşımı hazır.")
-        tg_yaz(d, f"{baslik} Her birini aşağıdan onaylayın, değiştirin ya da atlayın.\n\nOnaylarınız her 15 "
-                  f"dakikada bir işlenir (gece 01:00'e kadar), sonrasında her paylaşımdan hemen önce ve her akşam "
-                  f"23:00'te. Düğmelere bir kez basmanız yeterli; kart işlendiğinde kendiliğinden güncellenir.",
-               reply_markup={"inline_keyboard": [[{"text": "✔ Tümünü onayla", "callback_data": "t|hepsi"}]]})
+        baslik = (f"🎬 Gelecek haftanın {len(yeni)} öğle videosu" if video_modu
+                  else f"📅 Gelecek haftanın {len(yeni)} ayeti")
+        tg_yaz(d, f"{baslik} aşağıda. Her birini okuyup kartın altından onaylayabilir, değiştirebilir ya da "
+                  f"atlayabilirsiniz. Hepsini onaylamak için en alttaki \"✔ Tümünü onayla\" düğmesini kullanın.")
         for a in yeni:
             tg_kart_gonder(d, a)
             yaz_json(DURUM, d)
+        tg_yaz(d, "Hepsini okudunuz mu? Uygunsa tek düğmeyle hepsini onaylayabilirsiniz.\n\nOnaylarınız her 15 "
+                  "dakikada bir işlenir (gece 01:00'e kadar), sonrasında her paylaşımdan hemen önce ve her akşam "
+                  "23:00'te. Düğmelere bir kez basmanız yeterli; kartlar işlendiğinde kendiliğinden güncellenir.",
+               reply_markup={"inline_keyboard": [[{"text": "✔ Tümünü onayla", "callback_data": "t|hepsi"}]]})
     yaz_json(DURUM, d)
 
 
