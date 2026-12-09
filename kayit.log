@@ -234,3 +234,9 @@
 [2026-12-09 17:15:19] Telegram: 0 yeni güncelleme (offset 611882866)
 [2026-12-09 17:30:14] Telegram: 1 bekleyen, 1 yeni güncelleme (numaralar 611882877..611882877, kayıtlı 611882866)
 [2026-12-09 17:30:14] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
+[2026-12-09 21:11:30] Telegram: 0 bekleyen, 0 yeni güncelleme
+[2026-12-09 21:11:46] 2026-12-09-aksam: INSTAGRAM paylaşıldı (18006535544798466)
+[2026-12-09 21:11:50] 2026-12-09-aksam: FACEBOOK paylaşıldı (107357612166_1618776613611163)
+[2026-12-09 21:11:51] Telegram sendMessage hata: <urlopen error [Errno 104] Connection reset by peer>
+[2026-12-09 21:12:02] 2026-12-09-aksam: Instagram hikâyesi paylaşıldı
+[2026-12-09 21:12:06] 2026-12-09-aksam: Facebook hikâyesi paylaşıldı
