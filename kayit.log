@@ -232,3 +232,5 @@
 [2026-12-09 14:10:26] 2026-12-09-ogle: Facebook hikâyesi paylaşıldı
 [2026-12-09 17:12:33] Telegram: 0 yeni güncelleme (offset 611882866)
 [2026-12-09 17:15:19] Telegram: 0 yeni güncelleme (offset 611882866)
+[2026-12-09 17:30:14] Telegram: 1 bekleyen, 1 yeni güncelleme (numaralar 611882877..611882877, kayıtlı 611882866)
+[2026-12-09 17:30:14] Telegram answerCallbackQuery hata: HTTP 400: {"ok":false,"error_code":400,"description":"Bad Request: query is too old and response timeout expired or query ID is invalid"}
