@@ -388,7 +388,7 @@
    "temalar": [
     "dua"
    ],
-   "paylasildi": false,
+   "paylasildi": true,
    "arka": 32,
    "arka_ad": "Yıldızlar",
    "sure": 21.0,
@@ -404,7 +404,17 @@
    "iptal": false,
    "gorseller": [],
    "video": "2026-12-10-ogle-1796658679.mp4",
-   "aciklama": "“Rabbiniz şöyle buyurdu: Bana dua edin, kabul edeyim. Çünkü bana ibadeti bırakıp büyüklük taslayanlar aşağılanarak cehenneme gireceklerdir.”\n\n📖 Mü'min Suresi, 60. Ayet\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam"
+   "aciklama": "“Rabbiniz şöyle buyurdu: Bana dua edin, kabul edeyim. Çünkü bana ibadeti bırakıp büyüklük taslayanlar aşağılanarak cehenneme gireceklerdir.”\n\n📖 Mü'min Suresi, 60. Ayet\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
+   "instagram_id": "18098814359679794",
+   "instagram_link": "https://www.instagram.com/reel/DgxAHisAPJs/",
+   "facebook_id": "1782677842819751",
+   "zaman": "2026-12-10T14:03:45+03:00",
+   "hikaye_ig": [
+    "18118214567601750"
+   ],
+   "hikaye_fb": [
+    "1812457190880974"
+   ]
   },
   "2026-12-11-ogle": {
    "tur": "video",
@@ -620,7 +630,8 @@
   "94:7": "2026-12-09",
   "17:37": "2026-12-09",
   "17:36": "2026-12-09",
-  "29:69": "2026-12-10"
+  "29:69": "2026-12-10",
+  "40:60": "2026-12-10"
  },
  "benim": [],
  "imlec": {
@@ -806,6 +817,7 @@
  "arka_gecmis": {
   "9": "2026-12-07",
   "10": "2026-12-08",
-  "40": "2026-12-09"
+  "40": "2026-12-09",
+  "32": "2026-12-10"
  }
 }
