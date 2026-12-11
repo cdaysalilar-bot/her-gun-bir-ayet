@@ -32,6 +32,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # sırada beklerken yapılan son kayıtları da al (eski sürümle çalışıp kaydı kaybetmesin)
 
       - name: Komutu belirle
         id: k
@@ -84,5 +86,8 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -q -m "otomatik: $KOMUT"
-            git pull -q --rebase && git push -q
+            for i in 1 2 3; do
+              git pull -q --rebase -X theirs && git push -q && break
+              git rebase --abort 2>/dev/null; sleep 5
+            done
           fi
