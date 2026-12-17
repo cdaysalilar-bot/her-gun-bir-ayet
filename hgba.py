@@ -18,6 +18,7 @@ import html
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -1384,7 +1385,8 @@ def video_uret(gonderi, video_yolu, ses_yolu, cikti):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", video_yolu,
                         "-loop", "1", "-i", katman, "-i", ses_yolu, "-filter_complex", filtre,
                         "-map", "[v]", "-map", "[a]", "-t", f"{toplam:.2f}", "-c:v", "libx264", "-preset", "medium",
-                        "-crf", "21", "-profile:v", "high", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
+                        "-crf", "21", "-maxrate", "6M", "-bufsize", "12M", "-profile:v", "high",
+                        "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
                         "-movflags", "+faststart", cikti], check=True)
     return toplam
 
@@ -1669,9 +1671,21 @@ def hikaye_gorseli(yol, tur, cikti):
     zemin.save(cikti, "JPEG", quality=92)
 
 
+def hikaye_hafif(yol):
+    """Instagram hikâyesi yüksek bit hızlı videoları reddediyor; büyük dosyanın hafif bir kopyasını çıkarır."""
+    if os.path.getsize(yol) < 12_000_000 or not shutil.which("ffmpeg"):
+        return yol
+    cikti = os.path.join(tempfile.mkdtemp(), "hikaye.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", yol, "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "23", "-maxrate", "4M", "-bufsize", "8M", "-pix_fmt", "yuv420p", "-profile:v", "high",
+                    "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", cikti], check=True)
+    log(f"Hikâye için hafif video: {os.path.getsize(yol) // 1_000_000} MB -> {os.path.getsize(cikti) // 1_000_000} MB")
+    return cikti
+
+
 def ig_hikaye_video(yol):
     ig, tok = gizli("IG_ID"), gizli("META_TOKEN")
-    ham = open(yol, "rb").read()
+    ham = open(hikaye_hafif(yol), "rb").read()
     for deneme in range(3):  # Instagram yüklemeyi ara sıra "ProcessingFailedError" ile reddediyor; yeni kapla tekrar dene
         try:
             r = http(f"{GRAPH}/{ig}/media", {"media_type": "STORIES", "upload_type": "resumable", "access_token": tok})
