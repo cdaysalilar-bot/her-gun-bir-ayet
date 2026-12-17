@@ -359,3 +359,13 @@
 [2026-12-17 10:26:10] imgbb kullanılamadı (HTTP 400: {"status_code":400,"error":{"message":"Imgbb is currently down for mai), görsel Facebook üzerinden barındırılıyor
 [2026-12-17 10:26:23] 2026-12-17-sabah: Instagram hikâyesi paylaşıldı
 [2026-12-17 10:26:28] 2026-12-17-sabah: Facebook hikâyesi paylaşıldı
+[2026-12-17 10:38:32] quran-uthmani: mevcut ve sağlam
+[2026-12-17 10:38:32] tr.vakfi: mevcut ve sağlam
+[2026-12-17 10:38:36] Bağlantı testi
+
+✅ Kur'an dosyaları: 114 sure / 6236 ayet doğrulandı
+✅ Instagram: @her_gun_1_ayet
+✅ Facebook sayfası: HER GÜN BİR AYET
+✅ imgbb: anahtar tanımlı
+✅ Telegram botu: @hergunbirayet_onay_bot
+✅ Görsel çizimi (Chrome): /usr/bin/google-chrome
