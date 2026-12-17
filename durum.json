@@ -735,7 +735,7 @@
     "kudret",
     "tefekkur"
    ],
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [],
@@ -752,7 +752,7 @@
    "temalar": [
     "tefekkur"
    ],
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [],
@@ -838,7 +838,7 @@
   "2026-12-17-sabah": {
    "tur": "ayet",
    "ref": "103:1-3",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -850,7 +850,7 @@
   "2026-12-17-aksam": {
    "tur": "ayet",
    "ref": "1:1-7",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -863,7 +863,7 @@
   "2026-12-18-sabah": {
    "tur": "dua",
    "ref": "3:8-9",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -875,7 +875,7 @@
   "2026-12-18-aksam": {
    "tur": "ayet",
    "ref": "3:26-27",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -887,7 +887,7 @@
   "2026-12-19-sabah": {
    "tur": "ayet",
    "ref": "3:31",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -899,7 +899,7 @@
   "2026-12-19-aksam": {
    "tur": "ayet",
    "ref": "3:104",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -911,7 +911,7 @@
   "2026-12-20-sabah": {
    "tur": "ayet",
    "ref": "4:28",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
@@ -923,7 +923,7 @@
   "2026-12-20-aksam": {
    "tur": "ayet",
    "ref": "6:162-163",
-   "onay": false,
+   "onay": true,
    "iptal": false,
    "paylasildi": false,
    "gorseller": [
