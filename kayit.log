@@ -375,3 +375,8 @@
 [2026-12-17 13:09:48] 2026-12-17-ogle: FACEBOOK Reels paylaşıldı (2076446703070586)
 [2026-12-17 13:10:49] 2026-12-17-ogle: Facebook hikâyesi paylaşıldı
 [2026-12-17 13:10:49] 2026-12-17-ogle: hikâye paylaşılamadı — Instagram: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+[2026-12-17 16:34:49] Telegram: 0 bekleyen, 0 yeni güncelleme
+[2026-12-17 16:34:49] 2026-12-17-ogle: paylaşılmış, eksik hikâye yeniden deneniyor
+[2026-12-17 16:35:25] Instagram hikâye videosu yüklenemedi, tekrar deneniyor: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+[2026-12-17 16:36:30] Instagram hikâye videosu yüklenemedi, tekrar deneniyor: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+[2026-12-17 16:37:35] 2026-12-17-ogle: hikâye paylaşılamadı — Instagram: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
