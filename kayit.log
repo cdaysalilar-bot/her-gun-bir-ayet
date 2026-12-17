@@ -385,3 +385,8 @@
 [2026-12-17 16:41:04] Hikâye için hafif video: 41 MB -> 13 MB
 [2026-12-17 16:41:38] Instagram hikâye videosu yüklenemedi, tekrar deneniyor: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 [2026-12-17 16:42:50] 2026-12-17-ogle: Instagram hikâyesi paylaşıldı
+[2026-12-17 20:24:49] Telegram: 0 bekleyen, 0 yeni güncelleme
+[2026-12-17 20:25:20] 2026-12-17-aksam: INSTAGRAM paylaşıldı (18118621787272531)
+[2026-12-17 20:25:26] 2026-12-17-aksam: FACEBOOK paylaşıldı (107357612166_1628219436000214)
+[2026-12-17 20:25:49] 2026-12-17-aksam: Instagram hikâyesi paylaşıldı
+[2026-12-17 20:25:59] 2026-12-17-aksam: Facebook hikâyesi paylaşıldı
