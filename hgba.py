@@ -1071,7 +1071,13 @@ def k_paylas(args):
         yaz_json(DURUM, d)
         return
     if g.get("paylasildi") or g.get("iptal"):
-        log(f"{anahtar}: paylaşılmış ya da atlanmış, işlem yok")
+        eksik = g.get("paylasildi") and (not g.get("hikaye_ig") or
+                                         (ayarlar().get("facebook_paylas", True) and not g.get("hikaye_fb")))
+        if eksik and g.get("hikaye_deneme", 0) < 3:
+            log(f"{anahtar}: paylaşılmış, eksik hikâye yeniden deneniyor")
+            hikaye_paylas(d, anahtar, g)
+        else:
+            log(f"{anahtar}: paylaşılmış ya da atlanmış, işlem yok")
         yaz_json(DURUM, d)
         return
     if not g.get("onay"):
@@ -1666,11 +1672,18 @@ def hikaye_gorseli(yol, tur, cikti):
 def ig_hikaye_video(yol):
     ig, tok = gizli("IG_ID"), gizli("META_TOKEN")
     ham = open(yol, "rb").read()
-    r = http(f"{GRAPH}/{ig}/media", {"media_type": "STORIES", "upload_type": "resumable", "access_token": tok})
-    adres = r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH.rsplit('/', 1)[-1]}/{r['id']}"
-    http_ham(adres, ham, {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(ham))})
-    ig_bekle(r["id"], tok, deneme=100)
-    return http(f"{GRAPH}/{ig}/media_publish", {"creation_id": r["id"], "access_token": tok})["id"]
+    for deneme in range(3):  # Instagram yüklemeyi ara sıra "ProcessingFailedError" ile reddediyor; yeni kapla tekrar dene
+        try:
+            r = http(f"{GRAPH}/{ig}/media", {"media_type": "STORIES", "upload_type": "resumable", "access_token": tok})
+            adres = r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH.rsplit('/', 1)[-1]}/{r['id']}"
+            http_ham(adres, ham, {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(ham))})
+            ig_bekle(r["id"], tok, deneme=100)
+            return http(f"{GRAPH}/{ig}/media_publish", {"creation_id": r["id"], "access_token": tok})["id"]
+        except Exception as e:
+            if deneme == 2:
+                raise
+            log(f"Instagram hikâye videosu yüklenemedi, tekrar deneniyor: {temizle(str(e))[:120]}")
+            time.sleep(30)
 
 
 def ig_hikaye_gorsel(url):
@@ -1708,6 +1721,7 @@ def hikaye_paylas(d, anahtar, g):
         return
     hedefler = ["instagram"] + (["facebook"] if ay.get("facebook_paylas", True) else [])
     hatalar = []
+    g["hikaye_deneme"] = g.get("hikaye_deneme", 0) + 1
     with tempfile.TemporaryDirectory() as td:
         gorseller = []
         if not g.get("video"):
