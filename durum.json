@@ -765,14 +765,25 @@
    ],
    "onay": true,
    "iptal": false,
-   "paylasildi": false,
+   "paylasildi": true,
    "gorseller": [],
    "video": "2026-12-18-ogle-1797018856.mp4",
    "arka": 33,
    "arka_ad": "Yıldızlar",
    "sure": 17.2,
    "aciklama": "“(1) De ki: O, Allah birdir. (2) Allah sameddir. (3) O, doğurmamış ve doğmamıştır. (4) Onun hiçbir dengi yoktur.”\n\n📖 İhlâs Suresi, 1-4. Ayetler\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
-   "hazirlanma": "2026-12-11T22:54:55+03:00"
+   "hazirlanma": "2026-12-11T22:54:55+03:00",
+   "instagram_id": "17907358980675806",
+   "instagram_link": "https://www.instagram.com/reel/DhFgH9iq1ca/",
+   "facebook_id": "1171489945584088",
+   "zaman": "2026-12-18T13:08:22+03:00",
+   "hikaye_deneme": 1,
+   "hikaye_ig": [
+    "18124592264085674"
+   ],
+   "hikaye_fb": [
+    "1495447991921354"
+   ]
   },
   "2026-12-14-sabah": {
    "tur": "ayet",
@@ -1040,7 +1051,11 @@
   "1:4": "2026-12-17",
   "1:1": "2026-12-17",
   "3:9": "2026-12-18",
-  "3:8": "2026-12-18"
+  "3:8": "2026-12-18",
+  "112:1": "2026-12-18",
+  "112:3": "2026-12-18",
+  "112:4": "2026-12-18",
+  "112:2": "2026-12-18"
  },
  "benim": [],
  "imlec": {
@@ -1327,6 +1342,7 @@
   "40": "2026-12-09",
   "32": "2026-12-10",
   "4": "2026-12-11",
-  "16": "2026-12-17"
+  "16": "2026-12-17",
+  "33": "2026-12-18"
  }
 }
