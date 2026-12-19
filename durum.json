@@ -979,12 +979,23 @@
    "ref": "3:104",
    "onay": true,
    "iptal": false,
-   "paylasildi": false,
+   "paylasildi": true,
    "gorseller": [
     "2026-12-19-aksam-1797188231-1.jpg"
    ],
    "aciklama": "“Sizden, hayra çağıran, iyiliği emredip kötülüğü meneden bir topluluk bulunsun. İşte onlar kurtuluşa erenlerdir.”\n\n📖 Âl-i İmrân Suresi, 104. Ayet\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
-   "hazirlanma": "2026-12-13T21:57:12+03:00"
+   "hazirlanma": "2026-12-13T21:57:12+03:00",
+   "instagram_id": "17977675638187649",
+   "instagram_link": "https://www.instagram.com/p/DhI2THMGkag/",
+   "facebook_id": "107357612166_1630489685773189",
+   "zaman": "2026-12-19T20:19:17+03:00",
+   "hikaye_deneme": 1,
+   "hikaye_ig": [
+    "18441107482145429"
+   ],
+   "hikaye_fb": [
+    "1714253463615256"
+   ]
   },
   "2026-12-20-sabah": {
    "tur": "ayet",
@@ -1171,7 +1182,8 @@
   "112:2": "2026-12-18",
   "3:27": "2026-12-18",
   "3:26": "2026-12-18",
-  "3:31": "2026-12-19"
+  "3:31": "2026-12-19",
+  "3:104": "2026-12-19"
  },
  "benim": [],
  "imlec": {
