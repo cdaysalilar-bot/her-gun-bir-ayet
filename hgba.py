@@ -572,7 +572,7 @@ def gonderi_hazirla(d, anahtar, secim):
         slayt_ciz(sl, secim, i, len(slaytlar), os.path.join(KUYRUK, ad))
         gorseller.append(ad)
     g = dict(secim)
-    g.update({"onay": False, "iptal": False, "paylasildi": False, "gorseller": gorseller,
+    g.update({"onay": True, "iptal": False, "paylasildi": False, "gorseller": gorseller,
               "aciklama": aciklama_uret(secim, parcalar), "hazirlanma": simdi().isoformat(timespec="seconds")})
     d["gunler"][anahtar] = g
     log(f"{anahtar}: hazırlandı — {g['tur']} {g.get('ref') or ''} ({len(gorseller)} görsel)")
@@ -645,16 +645,19 @@ def durum_satiri(g):
         return "📤 Paylaşıldı"
     if g.get("iptal"):
         return "✕ Atlanacak"
-    return "✔ Onaylandı" if g.get("onay") else "⏳ Onay bekliyor"
+    return "✔ Paylaşılacak" if g.get("onay") else "⏳ Onay bekliyor"
 
 
 def dugmeler(anahtar, g):
     if g.get("paylasildi"):
         return {"inline_keyboard": []}
     ek = [[{"text": "🎞 Arka planı değiştir", "callback_data": f"v|{anahtar}"}]] if g.get("video") else []
-    if g.get("onay") or g.get("iptal"):
-        return {"inline_keyboard": [[{"text": "↩ Geri al", "callback_data": f"g|{anahtar}"},
+    if g.get("iptal"):
+        return {"inline_keyboard": [[{"text": "↩ Geri al (paylaşılsın)", "callback_data": f"g|{anahtar}"},
                                      {"text": "↻ Değiştir", "callback_data": f"d|{anahtar}"}]] + ek}
+    if g.get("onay"):  # paylaşımlar varsayılan olarak onaylı; yalnızca istenmeyen atlanır ya da değiştirilir
+        return {"inline_keyboard": [[{"text": "↻ Değiştir", "callback_data": f"d|{anahtar}"},
+                                     {"text": "✕ Atla", "callback_data": f"a|{anahtar}"}]] + ek}
     return {"inline_keyboard": [[{"text": "✔ Onayla", "callback_data": f"o|{anahtar}"},
                                  {"text": "↻ Değiştir", "callback_data": f"d|{anahtar}"},
                                  {"text": "✕ Atla", "callback_data": f"a|{anahtar}"}]] + ek}
@@ -853,7 +856,7 @@ def tg_dugme_isle(d, sorgu):
     elif islem == "a":
         g["onay"], g["iptal"] = False, True
     elif islem == "g":
-        g["onay"], g["iptal"] = False, False
+        g["onay"], g["iptal"] = True, False
     elif islem == "v" and g.get("video"):
         g["arka_haric"] = (g.get("arka_haric", []) + [g.get("arka")])[-20:]
         video_gonderi_hazirla(d, anahtar, g, arka_haric=g["arka_haric"])
@@ -971,15 +974,15 @@ def k_hazirla(args=None):
     if d["tg"].get("chat_id") and yeni:
         baslik = (f"🎬 Gelecek haftanın {len(yeni)} öğle videosu" if video_modu
                   else f"📅 Gelecek haftanın {len(yeni)} ayeti")
-        tg_yaz(d, f"{baslik} aşağıda. Her birini okuyup kartın altından onaylayabilir, değiştirebilir ya da "
-                  f"atlayabilirsiniz. Hepsini onaylamak için en alttaki \"✔ Tümünü onayla\" düğmesini kullanın.")
+        tg_yaz(d, f"{baslik} aşağıda. Hepsi onaylı olarak hazırlandı ve kendi saatinde paylaşılacak; sizin bir "
+                  f"şey yapmanız gerekmiyor. İstemediğiniz bir paylaşım olursa kartındaki \"✕ Atla\" ya da "
+                  f"\"↻ Değiştir\" düğmesine basın.")
         for a in yeni:
             tg_kart_gonder(d, a)
             yaz_json(DURUM, d)
-        tg_yaz(d, "Hepsini okudunuz mu? Uygunsa tek düğmeyle hepsini onaylayabilirsiniz.\n\nOnaylarınız her 15 "
-                  "dakikada bir işlenir (gece 01:00'e kadar), sonrasında her paylaşımdan hemen önce ve her akşam "
-                  "23:00'te. Düğmelere bir kez basmanız yeterli; kartlar işlendiğinde kendiliğinden güncellenir.",
-               reply_markup={"inline_keyboard": [[{"text": "✔ Tümünü onayla", "callback_data": "t|hepsi"}]]})
+        tg_yaz(d, "Haftanın paylaşımları bu kadar. Hepsi onaylı; uygun değilse kartındaki \"✕ Atla\" ya da "
+                  "\"↻ Değiştir\" düğmesine basmanız yeterli.\n\nDüğmeler her 15 dakikada bir işlenir (gece "
+                  "01:00'e kadar), sonrasında her paylaşımdan hemen önce ve her akşam 23:00'te.")
     yaz_json(DURUM, d)
 
 
@@ -1609,7 +1612,7 @@ def video_gonderi_hazirla(d, anahtar, secim, arka_haric=()):
         sure = video_uret(secim, os.path.join(ARKA_DIR, arka["dosya"]), ses, os.path.join(KUYRUK, ad))
     parcalar = parcalar_getir(secim["ref"], meal_kodu)
     g = {k: v for k, v in secim.items() if k not in ("gorseller", "video", "aciklama", "onay", "iptal")}
-    g.update({"tur": "video", "onay": False, "iptal": False, "paylasildi": False, "gorseller": [], "video": ad,
+    g.update({"tur": "video", "onay": True, "iptal": False, "paylasildi": False, "gorseller": [], "video": ad,
               "arka": arka["no"], "arka_ad": arka["kategori"], "sure": round(sure, 1),
               "aciklama": aciklama_uret({"tur": "video", "ref": secim["ref"]}, parcalar),
               "hazirlanma": simdi().isoformat(timespec="seconds")})
