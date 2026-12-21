@@ -1,81 +1,81 @@
 # HER GÜN BİR AYET — öğle Reels videoları için ayet listesi
-# Biçim:  SureNo:Ayet(-Ayet) | tema1, tema2
+# Biçim:  SureNo:Ayet(-Ayet) | tema1, tema2 | açılış yazısı (videonun ilk 2 saniyesinde ekranda)
 # Temalar arka plan videosunun seçiminde kullanılır:
 #   umut, sabir, tevekkul, huzur, sukur, dua, rahmet, tefekkur, kudret, ahiret, tovbe, rizik, infak
 # Doğrudan bir görüntü geçiyorsa video türü de yazılabilir (o tür öncelikli seçilir):
 #   bulut, gundogumu, deniz, yagmur, orman, col, yildiz, selale, dag, basak
 # Tilaveti 45 saniyeden uzun olan ayetler otomatik olarak atlanır.
 
-94:5-6     | umut, sabir, gundogumu
-93:3-5     | umut, gundogumu
-93:6-8     | umut, sukur
-94:7-8     | tevekkul, dua
-13:28      | huzur
-2:152      | sukur, huzur
-2:153      | sabir
-2:186      | dua, umut
-2:45       | sabir, dua
-3:139      | umut
-3:173      | tevekkul
-16:128     | tevekkul, sabir
-20:25-28   | dua
-21:87      | dua, tovbe
-40:60      | dua
-50:16      | huzur, tefekkur
-55:13      | sukur, tefekkur
-55:26-27   | ahiret
-67:1-2     | kudret, tefekkur
-112:1-4    | tefekkur
-103:1-3    | sabir, ahiret
-99:7-8     | ahiret
-29:69      | umut
-33:41-42   | huzur, dua
-14:7       | sukur, rizik
-11:115     | sabir
-2:261      | infak, rizik, basak
-30:21      | huzur
-50:9       | rahmet, rizik, yagmur
-78:14-16   | rahmet, rizik, yagmur
-25:48      | rahmet, yagmur
-21:30      | kudret, tefekkur, selale
-41:53      | tefekkur
-51:47      | kudret, yildiz
-51:49      | tefekkur
-36:38-40   | tefekkur, kudret, yildiz
-55:19-20   | kudret, deniz
-18:109     | kudret, deniz
-17:44      | tefekkur
-2:156-157  | sabir
-9:51       | tevekkul
-33:3       | tevekkul
-11:6       | rizik
-62:10      | rizik
-51:58      | rizik
-71:10-12   | tovbe, rahmet, yagmur
-39:53      | tovbe, umut
-4:110      | tovbe
-3:133      | tovbe, ahiret
-110:3      | tovbe
-7:23       | dua, tovbe
-113:1-5    | dua
-114:1-6    | dua
-97:1-5     | tefekkur, yildiz
-108:1-3    | sukur
-2:201      | dua
-3:8        | dua
-14:40-41   | dua
-17:24      | dua
-18:10      | dua, col
-23:118     | dua, tovbe
-21:107     | rahmet
-15:49      | rahmet, tovbe
-40:44      | tevekkul
-2:115      | tefekkur
-20:46      | tevekkul
-26:80      | sukur
-3:190      | tefekkur, yildiz
-24:41      | tefekkur
-35:2       | rahmet
-16:18      | sukur
-57:4       | kudret, tefekkur
-65:7       | umut, rizik
+94:5-6     | umut, sabir, gundogumu  | Zorluk içinde misin?
+93:3-5     | umut, gundogumu  | Unutulduğunu mu sanıyorsun?
+93:6-8     | umut, sukur  | Seni kim korudu, hiç düşündün mü?
+94:7-8     | tevekkul, dua  | Boş durma!
+13:28      | huzur  | Kalbin huzur arıyorsa!
+2:152      | sukur, huzur  | Allah'ın seni anmasını ister misin?
+2:153      | sabir  | Zor günde kimden yardım istiyorsun?
+2:186      | dua, umut  | Duaların duyuluyor mu?
+2:45       | sabir, dua  | Namaz sana ağır mı geliyor?
+3:139      | umut  | Moralin mi bozuk?
+3:173      | tevekkul  | En güzel vekil...
+16:128     | tevekkul, sabir  | Allah kimlerle beraber?
+20:25-28   | dua  | Konuşmadan önce mutlaka bu duayı oku
+21:87      | dua, tovbe  | Karanlıkta kalanın duası
+40:60      | dua  | Allah "Bana dua edin" diyor
+50:16      | huzur, tefekkur  | Allah sana ne kadar yakın?
+55:13      | sukur, tefekkur  | Hangi nimeti yalanlayabilirsin?
+55:26-27   | ahiret  | Dünyadan geriye ne kalacak?
+67:1-2     | kudret, tefekkur  | Hayat neden verildi?
+112:1-4    | tefekkur  | Allah'ı dört cümleyle tanı
+103:1-3    | sabir, ahiret  | Zarardan kurtulanların dört özelliği
+99:7-8     | ahiret  | Küçük iyilik diye bir şey yok
+29:69      | umut  | Yolunu mu kaybettin?
+33:41-42   | huzur, dua  | Sabah akşam yapılacak zikir
+14:7       | sukur, rizik  | Nimetin artsın mı istiyorsun?
+11:115     | sabir  | Emeğin boşa mı gidiyor sanıyorsun?
+2:261      | infak, rizik, basak  | Allah yolunda harcayanlara müjde
+30:21      | huzur  | Eşin bir ayettir
+50:9       | rahmet, rizik, yagmur  | Yağmuru hiç böyle düşündün mü?
+78:14-16   | rahmet, rizik, yagmur  | Bulutların taşıdığı nimet
+25:48      | rahmet, yagmur  | Rüzgâr bir müjdecidir
+21:30      | kudret, tefekkur, selale  | Her canlı sudan
+41:53      | tefekkur  | Delil arıyorsan kendine bak
+51:47      | kudret, yildiz  | Gökyüzü hâlâ genişliyor
+51:49      | tefekkur  | Her şey çift yaratıldı
+36:38-40   | tefekkur, kudret, yildiz  | Güneş nereye akıyor?
+55:19-20   | kudret, deniz  | Birbirine karışmayan iki deniz
+18:109     | kudret, deniz  | Denizler mürekkep olsa
+17:44      | tefekkur  | Her şey tesbih ediyor, duyuyor musun?
+2:156-157  | sabir  | Musibet anında ne dersin?
+9:51       | tevekkul  | Başına gelecekten mi korkuyorsun?
+33:3       | tevekkul  | Kime güveniyorsun?
+11:6       | rizik  | Rızkın için endişe mi ediyorsun?
+62:10      | rizik  | Namazdan sonra ne yapmalı?
+51:58      | rizik  | Rızkı kim veriyor?
+71:10-12   | tovbe, rahmet, yagmur  | Bereketin anahtarı: istiğfar
+39:53      | tovbe, umut  | Çok mu günah işledin?
+4:110      | tovbe  | Hata yaptıysan geç değil
+3:133      | tovbe, ahiret  | Neye koşuyorsun?
+110:3      | tovbe  | Başarıdan sonra ne yapmalı?
+7:23       | dua, tovbe  | Hz. Âdem'in tövbe duası
+113:1-5    | dua  | Kötülüklere karşı sığınak
+114:1-6    | dua  | Vesveseden nasıl korunulur?
+97:1-5     | tefekkur, yildiz  | Bin aydan hayırlı gece
+108:1-3    | sukur  | Resûl'e verilen
+2:201      | dua  | Dünya ve ahiret için tek dua
+3:8        | dua  | Kalbin kaymasın diye dua
+14:40-41   | dua  | Çocukların için bu duayı et
+17:24      | dua  | Annen baban için dua
+18:10      | dua, col  | Çıkış yolu arayanların duası
+23:118     | dua, tovbe  | Bağışlanmak için kısa bir dua
+21:107     | rahmet  | Peygamberimiz neden gönderildi?
+15:49      | rahmet, tovbe  | Allah'tan sana bir haber var
+40:44      | tevekkul  | Her şeyi O'na bırakmak
+2:115      | tefekkur  | Nereye dönersen dön
+20:46      | tevekkul  | Korkuyor musun?
+26:80      | sukur  | Şifa kimden gelir?
+3:190      | tefekkur, yildiz  | Gece ile gündüzde bir işaret var
+24:41      | tefekkur  | Kuşlar bile tesbih ediyor
+35:2       | rahmet  | O açarsa kimse kapatamaz
+16:18      | sukur  | Nimetlerini sayabilir misin?
+57:4       | kudret, tefekkur  | Yalnız olduğunu mu sanıyorsun?
+65:7       | umut, rizik  | Zor günler geçecek mi?
