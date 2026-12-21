@@ -1040,14 +1040,25 @@
    ],
    "onay": true,
    "iptal": false,
-   "paylasildi": false,
+   "paylasildi": true,
    "gorseller": [],
    "video": "2026-12-21-ogle-1797618854.mp4",
    "arka": 30,
    "arka_ad": "Çöl",
    "sure": 17.2,
    "aciklama": "“(7) Kim zerre miktarı hayır yapmışsa onu görür. (8) Kim de zerre miktarı şer işlemişse onu görür.”\n\n📖 Zilzâl Suresi, 7-8. Ayetler\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
-   "hazirlanma": "2026-12-18T21:34:56+03:00"
+   "hazirlanma": "2026-12-18T21:34:56+03:00",
+   "instagram_id": "18184755304436284",
+   "instagram_link": "https://www.instagram.com/reel/DhNOBmqQapH/",
+   "facebook_id": "1184573787498091",
+   "zaman": "2026-12-21T13:03:59+03:00",
+   "hikaye_deneme": 1,
+   "hikaye_ig": [
+    "17959601712294986"
+   ],
+   "hikaye_fb": [
+    "1174354008575673"
+   ]
   },
   "2026-12-22-ogle": {
    "tur": "video",
@@ -1377,7 +1388,9 @@
   "6:163": "2026-12-20",
   "6:162": "2026-12-20",
   "7:56": "2026-12-21",
-  "7:55": "2026-12-21"
+  "7:55": "2026-12-21",
+  "99:7": "2026-12-21",
+  "99:8": "2026-12-21"
  },
  "benim": [],
  "imlec": {
@@ -1760,6 +1773,7 @@
   "32": "2026-12-10",
   "4": "2026-12-11",
   "16": "2026-12-17",
-  "33": "2026-12-18"
+  "33": "2026-12-18",
+  "30": "2026-12-21"
  }
 }
