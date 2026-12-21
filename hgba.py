@@ -669,6 +669,10 @@ def kart_metni(anahtar, g):
         ust += f" — {g.get('ozel_ad', '')}"
     if g.get("ref"):
         ust += f"\n📖 {ref_etiket(g['ref'])}"
+    if g.get("video"):
+        kanca = g.get("kanca") or video_kancalari().get(g.get("ref", ""), "")
+        if kanca:
+            ust += f"\n🪝 Açılış yazısı: {kanca}"
     gov = g["aciklama"]
     if len(gov) > 700:
         gov = gov[:690] + "…"
@@ -1347,6 +1351,37 @@ function sigdir(){{var g=document.getElementById('govde'),a=document.getElementB
  uy();while(!sig()&&A>46){{A-=2;uy()}}while(!sig()&&M>36){{M-=2;uy()}}while(!sig()&&A>34){{A-=2;uy()}}}}
 document.fonts.ready.then(sigdir);sigdir();
 </script></body></html>"""
+    sayfa_png(sayfa, cikti)
+
+
+def kanca_katmani_ciz(kanca, cikti):
+    """Videonun ilk saniyelerinde görünen açılış yazısı (saydam 1080x1920 PNG)."""
+    ay = ayarlar()
+    font_hazirla()
+    tr_font = os.environ.get("FONT_LORA") or os.path.join(FONTLAR, "Lora.ttf")
+    altin, krem = "#e3c47a", "#fbf6ea"
+    sayfa = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{{font-family:Tr;src:url("{_url(tr_font)}")}}
+html,body{{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}}
+body{{color:{krem};position:relative;font-family:Tr,Georgia,serif;text-shadow:0 3px 18px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.6)}}
+.ust{{position:absolute;top:250px;left:0;right:0;text-align:center}}
+.baslik{{color:{altin};font-weight:700;font-size:38px;letter-spacing:12px;padding-left:12px}}
+.ayrac{{margin:26px auto 0;width:180px;height:2px;background:{altin};position:relative}}
+.ayrac::after{{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;background:{altin};transform:translate(-50%,-50%) rotate(45deg)}}
+#k{{position:absolute;left:90px;right:90px;top:560px;bottom:640px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:104px;line-height:1.25}}
+</style></head><body>
+<div class="ust"><div class="baslik">{html.escape(ay.get("baslik", "HER GÜN BİR AYET"))}</div><div class="ayrac"></div></div>
+<div id="k"><span id="m">{html.escape(kanca)}</span></div>
+<script>
+function sig(){{var k=document.getElementById('k'),m=document.getElementById('m'),f=104;
+ while((m.offsetHeight>k.clientHeight||m.offsetWidth>k.clientWidth)&&f>56){{f-=4;k.style.fontSize=f+'px'}}}}
+document.fonts.ready.then(sig);sig();
+</script></body></html>"""
+    sayfa_png(sayfa, cikti)
+
+
+def sayfa_png(sayfa, cikti):
+    """HTML sayfasını başsız Chrome ile saydam 1080x1920 PNG'ye çizer."""
     with tempfile.TemporaryDirectory() as td:
         h, png = os.path.join(td, "k.html"), os.path.join(td, "k.png")
         open(h, "w", encoding="utf-8").write(sayfa)
@@ -1375,18 +1410,30 @@ def video_uret(gonderi, video_yolu, ses_yolu, cikti):
     with tempfile.TemporaryDirectory() as td:
         katman = os.path.join(td, "katman.png")
         ust_katman_ciz(gonderi, parcalar, katman)
+        kanca = (gonderi.get("kanca") or video_kancalari().get(gonderi["ref"], "")).strip()
+        kanca_png = os.path.join(td, "kanca.png")
+        if kanca:
+            kanca_katmani_ciz(kanca, kanca_png)
         ses_sure = sure_olc(ses_yolu)
-        bas, son = 0.8, 1.6
-        toplam = min(ses_sure + bas + son, 90)
+        giris = KANCA_SURE if kanca else 0.0  # açılış yazısının ekranda kaldığı süre
+        bas, son = giris + (0.3 if kanca else 0.8), 1.6
+        toplam = min(max(ses_sure + bas + son, VIDEO_EN_KISA), 90)  # kısa tilavette ayet metni sonda daha uzun kalır
         filtre = (f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,"
                   f"eq=saturation=0.85[bg];"
                   f"color=c=0x0a2a20@0.50:s=1080x1920:r=30[perde];"
                   f"[bg][perde]overlay=shortest=1[b2];"
-                  f"[1:v]format=rgba,fade=t=in:st=0:d=0.4:alpha=1[yazi];"
-                  f"[b2][yazi]overlay=0:0,fade=t=out:st={toplam - 0.9:.2f}:d=0.9,format=yuv420p[v];"
-                  f"[2:a]adelay={int(bas * 1000)}|{int(bas * 1000)},apad,afade=t=out:st={toplam - 0.9:.2f}:d=0.9[a]")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", video_yolu,
-                        "-loop", "1", "-i", katman, "-i", ses_yolu, "-filter_complex", filtre,
+                  f"[1:v]format=rgba,fade=t=in:st={max(giris - 0.35, 0):.2f}:d={0.35 if kanca else 0.4}:alpha=1[yazi];")
+        if kanca:
+            filtre += (f"[3:v]format=rgba,fade=t=out:st={giris - 0.35:.2f}:d=0.35:alpha=1[kanca];"
+                       f"[b2][kanca]overlay=0:0[b3];[b3][yazi]overlay=0:0,")
+        else:
+            filtre += "[b2][yazi]overlay=0:0,"
+        filtre += (f"fade=t=out:st={toplam - 0.9:.2f}:d=0.9,format=yuv420p[v];"
+                   f"[2:a]adelay={int(bas * 1000)}|{int(bas * 1000)},apad,afade=t=out:st={toplam - 0.9:.2f}:d=0.9[a]")
+        girdiler = ["-stream_loop", "-1", "-i", video_yolu, "-loop", "1", "-i", katman, "-i", ses_yolu]
+        if kanca:
+            girdiler += ["-loop", "1", "-i", kanca_png]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + girdiler + ["-filter_complex", filtre,
                         "-map", "[v]", "-map", "[a]", "-t", f"{toplam:.2f}", "-c:v", "libx264", "-preset", "medium",
                         "-crf", "21", "-maxrate", "6M", "-bufsize", "12M", "-profile:v", "high",
                         "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
@@ -1418,6 +1465,8 @@ def k_ornek_video(args):
 
 # =================================================================== video kütüphanesi ve Reels paylaşımı
 VIDEO_AYET_LISTESI = os.path.join(KOK, "video_ayetler.txt")
+KANCA_SURE = 2.0       # açılış yazısının ekranda kaldığı saniye
+VIDEO_EN_KISA = 11.0   # Reels en az bu kadar saniye olur (para kazanma için 10 sn şartı)
 ARKA_DIR = os.path.join(VIDEO_DIR, "arka")
 KUTUPHANE = os.path.join(VIDEO_DIR, "kutuphane.json")
 SECILEN_ARKALAR = [4, 9, 10, 12, 13, 16, 19, 21, 24, 26, 30, 32, 33, 34, 40, 41, 43, 44, 45, 46, 47, 48, 49]
@@ -1447,12 +1496,30 @@ def video_liste_oku():
         if not satir:
             continue
         ref_k, _, tema_k = satir.partition("|")
+        tema_k = tema_k.partition("|")[0]
         try:
             s_, a1, a2 = ref_coz(ref_k.strip())
         except ValueError:
             log(f"video_ayetler.txt: geçersiz satır atlandı: {satir}")
             continue
         sonuc.append((ref_metni(s_, a1, a2), [t.strip() for t in tema_k.split(",") if t.strip()]))
+    return sonuc
+
+
+def video_kancalari():
+    """video_ayetler.txt'nin üçüncü sütunu: videonun başında gösterilen açılış yazısı -> {ref: yazı}"""
+    sonuc = {}
+    if not os.path.exists(VIDEO_AYET_LISTESI):
+        return sonuc
+    for satir in open(VIDEO_AYET_LISTESI, encoding="utf-8"):
+        satir = satir.split("#")[0].strip()
+        parcalar = [x.strip() for x in satir.split("|")]
+        if len(parcalar) >= 3 and parcalar[2]:
+            try:
+                s_, a1, a2 = ref_coz(parcalar[0])
+            except ValueError:
+                continue
+            sonuc[ref_metni(s_, a1, a2)] = parcalar[2]
     return sonuc
 
 
@@ -1573,7 +1640,7 @@ def video_sec(d, tarih, planda, haric=()):
     if not ref:
         ref = sorted([r for r in refs if r not in haric] or refs,
                      key=lambda r: son_paylasim(d, ayet_kumesi(r)) or "")[0]
-    return {"tur": "video", "ref": ref, "temalar": dict(liste)[ref]}
+    return {"tur": "video", "ref": ref, "temalar": dict(liste)[ref], "kanca": video_kancalari().get(ref, "")}
 
 
 def arka_sec(d, temalar, haric=()):
@@ -1634,7 +1701,7 @@ def instagram_reels(yol, aciklama):
     ig, tok = gizli("IG_ID"), gizli("META_TOKEN")
     ham = open(yol, "rb").read()
     r = http(f"{GRAPH}/{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": aciklama,
-                                      "share_to_feed": "true", "thumb_offset": "1500", "access_token": tok})
+                                      "share_to_feed": "true", "thumb_offset": "900", "access_token": tok})
     cid = r["id"]
     adres = r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH.rsplit('/', 1)[-1]}/{cid}"
     http_ham(adres, ham, {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(ham))})
