@@ -1068,14 +1068,25 @@
    ],
    "onay": true,
    "iptal": false,
-   "paylasildi": false,
+   "paylasildi": true,
    "gorseller": [],
    "video": "2026-12-22-ogle-1797871085.mp4",
    "arka": 41,
    "arka_ad": "Sisli dağ",
    "sure": 11.4,
    "aciklama": "“(Ey Muhammed!) Sabırlı ol, çünkü Allah güzel iş yapanların mükafatını zayi etmez.”\n\n📖 Hûd Suresi, 115. Ayet\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
-   "hazirlanma": "2026-12-18T21:35:13+03:00"
+   "hazirlanma": "2026-12-18T21:35:13+03:00",
+   "instagram_id": "18363189190173982",
+   "instagram_link": "https://www.instagram.com/reel/DhP-W1lgoEC/",
+   "facebook_id": "1016204911102882",
+   "zaman": "2026-12-22T14:44:51+03:00",
+   "hikaye_deneme": 1,
+   "hikaye_ig": [
+    "18088684034740688"
+   ],
+   "hikaye_fb": [
+    "946523908548176"
+   ]
   },
   "2026-12-23-ogle": {
    "tur": "video",
@@ -1404,7 +1415,8 @@
   "99:8": "2026-12-21",
   "8:2": "2026-12-22",
   "8:3": "2026-12-22",
-  "8:4": "2026-12-22"
+  "8:4": "2026-12-22",
+  "11:115": "2026-12-22"
  },
  "benim": [],
  "imlec": {
@@ -1788,6 +1800,7 @@
   "4": "2026-12-11",
   "16": "2026-12-17",
   "33": "2026-12-18",
-  "30": "2026-12-21"
+  "30": "2026-12-21",
+  "41": "2026-12-22"
  }
 }
