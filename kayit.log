@@ -486,3 +486,9 @@
 [2026-12-21 19:41:10] 2026-12-24-ogle: video yenilendi (50:9 · Yağmur)
 [2026-12-21 19:41:50] 2026-12-25-ogle: video yenilendi (78:14-16 · Yağmur)
 [2026-12-21 19:41:50] Toplam 4 video yenilendi
+[2026-12-22 14:40:36] Telegram: 0 bekleyen, 0 yeni güncelleme
+[2026-12-22 14:40:45] Deneme 1 başarısız: HTTP 400: {"error":{"message":"Media ID is not available","code":9007,"type":"OAuthException","error_subcode":2207027,"is_transient":false,"error_user_msg":"Medya yayınlanmaya hazır değil. Lütfen biraz bekle","error_user_title":"Yayınlanamıyor","fbtrace_id":"AEqF_Mdr2T1t2wPXrk1_Tkb"}}
+[2026-12-22 14:41:40] 2026-12-22-sabah: INSTAGRAM paylaşıldı (18126234557051110)
+[2026-12-22 14:41:45] 2026-12-22-sabah: FACEBOOK paylaşıldı (107357612166_1633582095463948)
+[2026-12-22 14:42:00] 2026-12-22-sabah: Instagram hikâyesi paylaşıldı
+[2026-12-22 14:42:04] 2026-12-22-sabah: Facebook hikâyesi paylaşıldı
