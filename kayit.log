@@ -521,3 +521,8 @@
 [2026-12-23 13:18:12] Instagram hikâye videosu yüklenemedi, tekrar deneniyor: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 [2026-12-23 13:19:24] 2026-12-23-ogle: Facebook hikâyesi paylaşıldı
 [2026-12-23 13:19:24] 2026-12-23-ogle: hikâye paylaşılamadı — Instagram: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+[2026-12-23 20:35:33] Telegram: 0 bekleyen, 0 yeni güncelleme
+[2026-12-23 20:35:46] 2026-12-23-aksam: INSTAGRAM paylaşıldı (17907655956369284)
+[2026-12-23 20:35:50] 2026-12-23-aksam: FACEBOOK paylaşıldı (107357612166_1635128498642641)
+[2026-12-23 20:36:03] 2026-12-23-aksam: Instagram hikâyesi paylaşıldı
+[2026-12-23 20:36:08] 2026-12-23-aksam: Facebook hikâyesi paylaşıldı
