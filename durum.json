@@ -1098,14 +1098,22 @@
    ],
    "onay": true,
    "iptal": false,
-   "paylasildi": false,
+   "paylasildi": true,
    "gorseller": [],
    "video": "2026-12-23-ogle-1797871109.mp4",
    "arka": 46,
    "arka_ad": "Başak tarlası",
    "sure": 37.9,
    "aciklama": "“Allah yolunda mallarını harcayanların örneği, yedi başak bitiren bir dane gibidir ki, her başakta yüz dane vardır. Allah dilediğine kat kat fazlasını verir. Allah'ın lütfu geniştir, O herşeyi bilir.”\n\n📖 Bakara Suresi, 261. Ayet\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
-   "hazirlanma": "2026-12-18T21:36:41+03:00"
+   "hazirlanma": "2026-12-18T21:36:41+03:00",
+   "instagram_id": "18125539060746734",
+   "instagram_link": "https://www.instagram.com/reel/DhSZCGNQqZ6/",
+   "facebook_id": "2214793419111568",
+   "zaman": "2026-12-23T13:16:22+03:00",
+   "hikaye_deneme": 1,
+   "hikaye_fb": [
+    "1180044551091058"
+   ]
   },
   "2026-12-24-ogle": {
    "tur": "video",
@@ -1440,7 +1448,8 @@
   "8:4": "2026-12-22",
   "11:115": "2026-12-22",
   "8:46": "2026-12-22",
-  "9:51": "2026-12-23"
+  "9:51": "2026-12-23",
+  "2:261": "2026-12-23"
  },
  "benim": [],
  "imlec": {
@@ -1825,6 +1834,7 @@
   "16": "2026-12-17",
   "33": "2026-12-18",
   "30": "2026-12-21",
-  "41": "2026-12-22"
+  "41": "2026-12-22",
+  "46": "2026-12-23"
  }
 }

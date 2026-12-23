@@ -509,3 +509,15 @@
 [2026-12-23 09:08:43] 2026-12-23-sabah: FACEBOOK paylaşıldı (107357612166_1634525398702951)
 [2026-12-23 09:08:59] 2026-12-23-sabah: Instagram hikâyesi paylaşıldı
 [2026-12-23 09:09:03] 2026-12-23-sabah: Facebook hikâyesi paylaşıldı
+[2026-12-23 13:11:50] Telegram: 0 bekleyen, 0 yeni güncelleme
+[2026-12-23 13:12:22] Deneme 1 başarısız: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+[2026-12-23 13:13:40] Deneme 2 başarısız: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+[2026-12-23 13:14:58] Deneme 3 başarısız: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+[2026-12-23 13:16:14] 2026-12-23-ogle: INSTAGRAM Reels paylaşıldı (18125539060746734)
+[2026-12-23 13:16:22] 2026-12-23-ogle: FACEBOOK Reels paylaşıldı (2214793419111568)
+[2026-12-23 13:16:23] Telegram sendMessage hata: <urlopen error [Errno 104] Connection reset by peer>
+[2026-12-23 13:16:36] Hikâye için hafif video: 27 MB -> 16 MB
+[2026-12-23 13:17:08] Instagram hikâye videosu yüklenemedi, tekrar deneniyor: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+[2026-12-23 13:18:12] Instagram hikâye videosu yüklenemedi, tekrar deneniyor: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+[2026-12-23 13:19:24] 2026-12-23-ogle: Facebook hikâyesi paylaşıldı
+[2026-12-23 13:19:24] 2026-12-23-ogle: hikâye paylaşılamadı — Instagram: HTTP 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
