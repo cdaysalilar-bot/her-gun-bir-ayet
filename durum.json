@@ -1125,14 +1125,25 @@
    ],
    "onay": true,
    "iptal": false,
-   "paylasildi": false,
+   "paylasildi": true,
    "gorseller": [],
    "video": "2026-12-24-ogle-1797871217.mp4",
    "arka": 19,
    "arka_ad": "Yağmur",
    "sure": 21.8,
    "aciklama": "“Gökten bereketli bir su indirdik, onunla bahçeler ve biçilecek daneler bitirdik.”\n\n📖 Kâf Suresi, 9. Ayet\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
-   "hazirlanma": "2026-12-18T21:37:24+03:00"
+   "hazirlanma": "2026-12-18T21:37:24+03:00",
+   "instagram_id": "18094547195543083",
+   "instagram_link": "https://www.instagram.com/reel/DhU9pFUlHe_/",
+   "facebook_id": "1211012531348004",
+   "zaman": "2026-12-24T13:14:45+03:00",
+   "hikaye_deneme": 1,
+   "hikaye_ig": [
+    "18078332534768575"
+   ],
+   "hikaye_fb": [
+    "1751623089799968"
+   ]
   },
   "2026-12-25-ogle": {
    "tur": "video",
@@ -1475,7 +1486,8 @@
   "9:128": "2026-12-23",
   "9:129": "2026-12-23",
   "10:58": "2026-12-24",
-  "10:57": "2026-12-24"
+  "10:57": "2026-12-24",
+  "50:9": "2026-12-24"
  },
  "benim": [],
  "imlec": {
@@ -1861,6 +1873,7 @@
   "33": "2026-12-18",
   "30": "2026-12-21",
   "41": "2026-12-22",
-  "46": "2026-12-23"
+  "46": "2026-12-23",
+  "19": "2026-12-24"
  }
 }
