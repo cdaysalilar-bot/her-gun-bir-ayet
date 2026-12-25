@@ -1155,14 +1155,25 @@
    ],
    "onay": true,
    "iptal": false,
-   "paylasildi": false,
+   "paylasildi": true,
    "gorseller": [],
    "video": "2026-12-25-ogle-1797871270.mp4",
    "arka": 21,
    "arka_ad": "Yağmur",
    "sure": 23.9,
    "aciklama": "“(14) Sıkışan bulutlardan şarıl şarıl akan sular indirdik. (15) Size tohumlar, bitkiler, yetiştirmek için (16) Ve ağaçları(birbirine) sarmaş dolaş bahçeler.”\n\n📖 Nebe' Suresi, 14-16. Ayetler\nMeal: Diyanet Vakfı\n\n#hergünbirayet #ayet #kuran #kuranıkerim #ayetler #islam",
-   "hazirlanma": "2026-12-18T21:37:54+03:00"
+   "hazirlanma": "2026-12-18T21:37:54+03:00",
+   "instagram_id": "18062088047803346",
+   "instagram_link": "https://www.instagram.com/reel/DhXhz_jiTsi/",
+   "facebook_id": "1531818802128459",
+   "zaman": "2026-12-25T13:09:31+03:00",
+   "hikaye_deneme": 1,
+   "hikaye_ig": [
+    "18353628343259974"
+   ],
+   "hikaye_fb": [
+    "4956548537965096"
+   ]
   },
   "2026-12-21-sabah": {
    "tur": "ayet",
@@ -1513,7 +1524,10 @@
   "10:63": "2026-12-24",
   "10:64": "2026-12-24",
   "10:62": "2026-12-24",
-  "7:23": "2026-12-25"
+  "7:23": "2026-12-25",
+  "78:14": "2026-12-25",
+  "78:15": "2026-12-25",
+  "78:16": "2026-12-25"
  },
  "benim": [],
  "imlec": {
@@ -1900,6 +1914,7 @@
   "30": "2026-12-21",
   "41": "2026-12-22",
   "46": "2026-12-23",
-  "19": "2026-12-24"
+  "19": "2026-12-24",
+  "21": "2026-12-25"
  }
 }
